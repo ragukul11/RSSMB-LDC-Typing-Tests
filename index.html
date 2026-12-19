@@ -27,11 +27,11 @@ button.on{background:var(--ac);border-color:var(--ac);color:#fff}
 #grid .low{border-color:var(--bd);color:var(--bd);font-weight:700}
 #grid .cur{outline:2px solid var(--ac)}
 #tm{font-size:1.6rem;font-weight:700;color:var(--ac);font-variant-numeric:tabular-nums}
-#pt{font-size:calc(1.05rem*var(--fs,1));line-height:1.35;padding:8px 10px;border:1px solid var(--ln);border-radius:6px;height:46vh;overflow-y:auto;user-select:none;word-break:break-word}
+#pt{font-size:calc(1.05rem*var(--fs,1)*var(--zf,1));line-height:1.35;padding:8px 10px;border:1px solid var(--ln);border-radius:6px;height:46vh;overflow-y:auto;user-select:none;word-break:break-word}
 #pt span.cur{background:var(--okb);border-radius:3px}
-#pt.kd,#inp.kd{font-family:"Kruti Dev 010","Devlys 010","KrutiDev010",sans-serif;font-size:calc(1.7rem*var(--fs,1));line-height:1.3}
-#pt.en,#inp.en{font-family:"Courier New",Courier,monospace;font-size:calc(1.05rem*var(--fs,1));line-height:1.35}
-#inp{width:100%;height:24vh;min-height:90px;font-size:calc(1.05rem*var(--fs,1));margin-top:6px;cursor:text}
+#pt.kd,#inp.kd{font-family:"Kruti Dev 010","Devlys 010","KrutiDev010",sans-serif;font-size:calc(1.7rem*var(--fs,1)*var(--zf,1));line-height:1.3}
+#pt.en,#inp.en{font-family:"Courier New",Courier,monospace;font-size:calc(1.05rem*var(--fs,1)*var(--zf,1));line-height:1.35}
+#inp{width:100%;height:24vh;min-height:90px;font-size:calc(1.05rem*var(--fs,1)*var(--zf,1));margin-top:6px;cursor:text}
 table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid var(--ln);padding:5px 8px;text-align:left}
 .kdf{font-family:"Kruti Dev 010","Devlys 010",sans-serif;font-size:1.3rem}
 .chip{display:inline-block;border:1px solid var(--bd);color:var(--bd);border-radius:6px;padding:2px 10px;margin:2px}
@@ -53,6 +53,22 @@ nav a,footer a,.info a{color:var(--ac);margin-right:14px}footer{text-align:cente
 #xL{height:220px;overflow:auto}#xL .wg{color:var(--ok)}#xL .wb{color:var(--bd);text-decoration:line-through}#xL .wc{text-decoration:underline;font-weight:700}
 #xg button.ach{background:var(--okb);color:var(--ok);font-weight:700;border-top-color:var(--ok);border-left-color:var(--ok);border-right-color:var(--ok)}#xg button.low{background:var(--bd);color:#fff;font-weight:700}
 nav #tRssb{background:#1565c0;border-color:#1565c0;color:#fff;font-weight:700}nav #tAiims{background:#00796b;border-color:#00796b;color:#fff;font-weight:700}nav #tb{background:#c84b00;border-color:#c84b00;color:#fff;font-weight:700}nav #tv{background:#6a1b9a;border-color:#6a1b9a;color:#fff;font-weight:700}nav #th{background:#ad1457;border-color:#ad1457;color:#fff;font-weight:700}nav button.sel{outline:3px solid var(--ink);outline-offset:1px}#aG button.ach{background:var(--okb);color:var(--ok);font-weight:700}#aG button.low{background:var(--bd);color:#fff;font-weight:700}
+#pt span.bad{background:#f5b5b5;color:#7a0000;border-radius:3px}
+#lbad{color:var(--bd)}
+/* ---- Zoom mode (Practice): top = one line of controls, then 50% passage / 50% typing box ---- */
+body.zm{overflow:hidden;--zf:1.25}
+body.zm nav,body.zm h1,body.zm footer,body.zm .w>.p:not(#tp){display:none!important}
+body.zm #tp{position:fixed;top:0;left:0;right:0;height:100vh;height:100dvh;z-index:50;margin:0;border:0;border-radius:0;padding:6px 8px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+body.zm #tp .r{flex-wrap:nowrap;gap:6px;margin:0!important}
+body.zm #tp>.r:first-child{flex:none;overflow:hidden;white-space:nowrap}
+body.zm #tp .r button{padding:3px 8px;font-size:.85rem}
+body.zm #info{min-width:0!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left!important;font-size:.8rem!important}
+body.zm #tm{font-size:1.25rem;order:-1;flex:none}
+@media(max-width:640px){body.zm #tp>.r:first-child>.r:first-child{display:none}body.zm #info{display:none}body.zm #tp>.r:first-child{justify-content:space-between}}
+body.zm #pt{flex:1 1 0;min-height:0;height:auto}
+body.zm #inp{flex:1 1 0;min-height:0;height:auto;margin-top:0}
+body.zm #live{flex:none;min-height:0;margin:0!important}
+#xT{display:none!important}
 </style>
 </head>
 <body>
@@ -67,18 +83,19 @@ nav #tRssb{background:#1565c0;border-color:#1565c0;color:#fff;font-weight:700}na
   <button id="bdr">Weak Letter Drill</button>
   <button id="bow">अपना Passage</button>
   <button id="bst">My Stats</button>
-  <label style="margin-left:auto;font-size:.9rem"><input type="checkbox" id="aid"> Practice aid (current word guide + live count)</label>
+   <span id="opts" class="r" style="margin-left:auto;display:none"><label style="font-size:.9rem"><input type="checkbox" id="strict"> सही होने तक आगे न बढ़ें (strict)</label><label style="font-size:.9rem"><input type="checkbox" id="aid"> Practice aid (current word guide)</label></span>
+  
  </div>
  <div id="grid"></div>
- <div id="pracbox" class="r" style="display:none;margin-top:8px"><b>Timer चुनें:</b><span id="pdur" class="r"></span><label><b>Word limit:</b> <input type="number" id="wlim" value="500" min="10" max="5000" step="10" style="width:90px;font:inherit;padding:6px;border:1px solid var(--ln);border-radius:6px;background:var(--pn);color:var(--ink)"></label><button id="wset">लागू करें</button></div>
+ <div id="pracbox" class="r" style="display:none;margin-top:8px"><b>Timer चुनें:</b><span id="pdur" class="r"></span><label><b>या अपने मिनट:</b> <input type="number" id="pcust" min="1" max="180" placeholder="जैसे 25" style="width:80px;font:inherit;padding:6px;border:1px solid var(--ln);border-radius:6px;background:var(--pn);color:var(--ink)"></label><button id="pset">Timer सेट करें</button><label><b>Word limit:</b> <input type="number" id="wlim" value="500" min="10" max="5000" step="10" style="width:90px;font:inherit;padding:6px;border:1px solid var(--ln);border-radius:6px;background:var(--pn);color:var(--ink)"></label><button id="wset">लागू करें</button></div>
  <div id="letbox" style="display:none;margin-top:8px"><div id="lgrid" class="r"></div></div>
  <div id="ownbox" style="display:none;margin-top:10px">
   <textarea id="own" style="width:100%;min-height:70px" placeholder="अपना passage पेस्ट करें (हिंदी के लिए Kruti Dev वाला टेक्स्ट)"></textarea>
   <button id="ogo" class="on" style="margin-top:6px">इस Passage से Test शुरू करें</button>
  </div>
 </div>
-<div class="p">
- <div class="r" style="margin-bottom:6px"><div class="r"><button id="fm" title="Font छोटा करें">A-</button><span id="fv" style="min-width:44px;text-align:center">100%</span><button id="fp" title="Font बड़ा करें">A+</button><button id="fb" title="Bold चालू / बंद" style="font-weight:700">B</button></div><div id="info" style="font-weight:600;font-size:.9rem;flex:1;min-width:200px;text-align:center"></div><div class="r"><button id="sub" class="on">Submit</button><button id="rst">Reset</button></div><div id="tm">10:00</div></div>
+<div class="p" id="tp">
+ <div class="r" style="margin-bottom:6px"><div class="r"><button id="fm" title="Font छोटा करें">A-</button><span id="fv" style="min-width:44px;text-align:center">100%</span><button id="fp" title="Font बड़ा करें">A+</button><button id="fb" title="Bold चालू / बंद" style="font-weight:700">B</button></div><div id="info" style="font-weight:600;font-size:.9rem;flex:1;min-width:200px;text-align:center"></div><div class="r"><button id="ps" title="Timer रोकें / चालू करें" style="display:none">⏸ Pause</button><button id="zm" title="Zoom: आधी screen passage, आधी typing (Esc से बाहर)" style="display:none">⛶ Zoom</button><button id="zf" title="Complete Zoom: browser का पूरा full screen + आधी/आधी screen (Esc से बाहर)" style="display:none">⛶ Full Screen Zoom</button><button id="sub" class="on">Submit</button><button id="rst">Reset</button></div><div id="tm">10:00</div></div>
  <div id="pt"></div>
  <textarea id="inp" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="यहाँ टाइप करें। पहला अक्षर दबाते ही समय शुरू होगा।"></textarea>
  <div id="live" style="margin-top:4px;color:var(--mu);font-size:.9rem;min-height:1.2em"></div>
@@ -114,6 +131,8 @@ nav #tRssb{background:#1565c0;border-color:#1565c0;color:#fff;font-weight:700}na
 </div>
 <script>
 const $=id=>document.getElementById(id);
+/* monotonic clock: unaffected by system clock / timezone / auto-time changes */
+const nowT=()=>performance.now();
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const strip=s=>s.replace(/[.,;:!?'"()\-]/g,"");
 function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -229,43 +248,53 @@ function cdiff(p,y,cb){const a=Array.from(p),b=Array.from(y),n=a.length,m=b.leng
   else if(i>0&&D[i][j]===D[i-1][j]+1){cb(a[i-1]);i--}else j--}}
 
 /* ---------- app state ---------- */
-let lang="en",N=1,kind="test",tab="test",P=[],secs=600,t0=0,tick=null,done=false,lock="",prevV="",dr=[],tgt=9,spans=[],pDur=5,pWl=5,PL=1,bs=0,lastRun=()=>{};
+let lang="en",N=1,kind="test",tab="test",P=[],secs=600,t0=0,tick=null,done=false,lock="",prevV="",dr=[],tgt=9,spans=[],pDur=5,pWl=5,PL=1,bs=0,lastRun=()=>{},lops=[],lc=0,lmis=0,sm=false,paused=0,pAt=0;
 const mmss=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
 function rt(){return sj("rt_"+lang)}
 function nextTest(){const p=rt();for(let i=1;i<=51;i++)if(!p[i])return i;return 51}
 function grid(){const g=$("grid"),pr=kind==="prac",p=pr?sj("pl_"+lang):rt();g.innerHTML="";g.style.display=pr||kind==="test"?"grid":"none";
   for(let i=1;i<=51;i++){const b=document.createElement("button"),x=p[i];b.textContent=i===51&&!pr?"51★":i;
    if(x){b.className=pr?(x.a>=95?"ach":"qual"):x.m>23?"ach":"low";b.title=pr?x.a+"% accuracy, "+x.n+" WPM":x.m+" marks"}else b.title=pr?"Practice Lesson "+i:"Target "+target(i)+" marks";
-   if(i===(pr?PL:N)&&(pr||kind==="test"))b.className+=" cur";b.onclick=()=>pr?startPrac(i):pickTest(i);g.appendChild(b)}}
+   if(i===(pr?PL:N)&&(pr||kind==="test"))b.className+=" cur";b.onclick=()=>{if(pr)startPrac(i);else{pickTest(i);setZoom(true,true)}};g.appendChild(b)}}
 function render(info){clearInterval(tick);tick=null;done=false;lock="";prevV="";
- const inp=$("inp"),pt=$("pt");inp.value="";bs=0;inp.readOnly=false;inp.placeholder=PH;inp.className=pt.className=lang;
+ const inp=$("inp"),pt=$("pt");inp.value="";bs=0;t0=0;lops=[];lc=0;lmis=0;sm=kind!=="test"&&kind!=="idle"&&$("strict").checked;paused=0;$("ps").textContent="⏸ Pause";pt.style.filter="";$("tm").style.display=kind==="let"?"none":"";inp.readOnly=false;inp.placeholder=PH;inp.className=pt.className=lang;
  pt.innerHTML=P.map(w=>"<span>"+esc(w)+"</span>").join(" ");spans=Array.from(pt.children);pt.scrollTop=0;
  $("info").innerHTML=esc(info)+(P.length?"  |  <b>Word length: "+wlen(P).toFixed(2)+"</b>":"");$("tm").textContent=mmss(secs);$("live").textContent="";$("res").style.display="none";
  $("ben").className=lang==="en"?"on":"";$("bkd").className=lang==="kd"?"on":"";$("bdr").className=kind==="drill"?"on":"";
- grid();inp.focus({preventScroll:true});
+ grid();aid();inp.focus({preventScroll:true});
   $("fontwarn").style.display=lang==="kd"&&!["Kruti Dev 010","Devlys 010","KrutiDev010"].some(hasFont)?"block":"none"}
 function hasFont(n){const c=document.createElement("canvas").getContext("2d"),t="vkbZ dk[kxk ikuh";return["monospace","serif"].some(b=>{c.font="40px "+b;const w=c.measureText(t).width;c.font='40px "'+n+'",'+b;return c.measureText(t).width!==w})}
 function pickTest(n){kind="test";N=n;tgt=target(n);secs=600;lastRun=()=>pickTest(n);
  P=build(lang,lang==="en"?500:400,twl(n),n*7919+(lang==="en"?5:9)).split(" ");
  render("Test "+n+" / 51  |  Level "+Math.min(n,50)+(n===51?" (Final Mock)":"")+"  |  Target "+tgt+" अंक  |  "+(lang==="en"?"500 शब्द, 0.05":"400 शब्द, 0.0625")+" अंक प्रति सही शब्द")}
-function aid(){const v=$("inp").value,Y=v.split(/\s+/).filter(Boolean),c=Y.length-(/\s$/.test(v)||!v?0:1),on=$("aid").checked;
+function aid(){const LS=sm,v=$("inp").value,Y=v.split(/\s+/).filter(Boolean),c=LS?lc:Y.length-(/\s$/.test(v)||!v?0:1),on=$("aid").checked&&kind!=="test";
  spans.forEach((s,i)=>s.className=on&&i===c?"cur":"");
- if(on){if(spans[c])spans[c].scrollIntoView({block:"nearest"});
-  const ops=align(P.slice(0,c+200),Y.slice(0,c));$("live").textContent="पूरे किए शब्द: "+c+"  |  सही शब्द: "+ops.filter(o=>o.t==="ok").length}
+ if(on&&spans[c])spans[c].scrollIntoView({block:"nearest"});
+ if(LS)$("live").innerHTML="सही शब्द: "+lc+"  |  <span id='lbad'>गलत कोशिशें: "+lmis+"</span>  |  शब्द सही टाइप होने पर ही आगे बढ़ेगा";
+ else if(on){const ops=align(P.slice(0,c+200),Y.slice(0,c));$("live").textContent="पूरे किए शब्द: "+c+"  |  सही शब्द: "+ops.filter(o=>o.t==="ok").length}
  else $("live").textContent=""}
-function step(){const rem=Math.max(0,secs-Math.floor((Date.now()-t0)/1000));$("tm").textContent=mmss(rem);if(rem<=0)finish()}
+function step(){if(kind==="let")return;const el=Math.min(secs,Math.max(0,Math.floor((nowT()-t0)/1000))),rem=secs-el;$("tm").textContent=mmss(rem);if(rem<=0)finish()}
 $("inp").addEventListener("input",()=>{if(done||!P.length)return;const inp=$("inp"),v=inp.value;
  if(!v.startsWith(lock)){inp.value=prevV;return}
+ if(!tick){t0=nowT();tick=setInterval(step,250)}
+ if(sm){letInput(v);return}
  prevV=v;if(/\s$/.test(v))lock=v;
- if(!tick){t0=Date.now();tick=setInterval(step,250)}
  aid();if(/\s$/.test(v)&&v.split(/\s+/).filter(Boolean).length>=P.length)finish()});
 ["paste","drop","cut","copy","contextmenu"].forEach(ev=>$("inp").addEventListener(ev,e=>e.preventDefault()));
 $("inp").addEventListener("keydown",e=>{if(e.key==="Enter")e.preventDefault();
  if(e.key==="Backspace"&&tick&&!done){const a=$("inp").selectionStart,b=$("inp").selectionEnd;if(b>a?a>=lock.length:a>lock.length)bs++}});
-$("aid").onchange=aid;
+/* Letter Session: a word is accepted only when typed correctly; a wrong word is counted as a mistake, cleared, and the same word stays highlighted */
+function letEat(raw){let bad=false;raw.split(/\s+/).filter(Boolean).forEach(tok=>{if(lc>=P.length)return;const want=P[lc];
+  if(tok===want){lops.push({t:"ok",p:want});lc++;lock+=tok+" "}else{lops.push({t:"sub",p:want,y:tok});lmis++;bad=true}});return bad}
+function letInput(v){const inp=$("inp");
+ if(/\s$/.test(v)){const bad=letEat(v.slice(lock.length));inp.value=lock;prevV=lock;aid();
+  if(bad&&spans[lc]){const s=spans[lc];s.classList.add("bad");setTimeout(()=>s.classList.remove("bad"),600)}
+  if(lc>=P.length)finish()}
+ else prevV=v}
+function letFlush(){const t=$("inp").value.slice(lock.length);if(t.trim())letEat(t)}
 
-function finish(){if(done)return;done=true;clearInterval(tick);tick=null;$("inp").readOnly=true;
- const en=lang==="en",Y=$("inp").value.split(/\s+/).filter(Boolean),ops=align(P,Y),used=tick===null&&t0?Math.min(secs,(Date.now()-t0)/1000):secs;
+function finish(){if(done)return;if(paused){t0+=nowT()-pAt;paused=0;$("pt").style.filter=""}if(sm)letFlush();done=true;clearInterval(tick);tick=null;$("inp").readOnly=true;setZoom(false);
+ const en=lang==="en",LS=sm,Y=LS?lops.map(o=>o.t==="ok"?o.p:o.y):$("inp").value.split(/\s+/).filter(Boolean),ops=LS?lops.slice():align(P,Y),used=t0?Math.min(secs,Math.max(0,(nowT()-t0)/1000)):secs;
  let ok=0,sb=0,om=0,ex=0,cp=0,pu=0;const tw={},bad=[];
  ops.forEach(o=>{if(o.t==="ok")ok++;else{bad.push(o);if(o.t==="om")om++;else if(o.t==="ext")ex++;else{sb++;
   if(en){if(o.p.toLowerCase()===o.y.toLowerCase())cp++;else if(strip(o.p)===strip(o.y))pu++}
@@ -288,8 +317,8 @@ ${kind==="drill"?drMsg:kind==="prac"||kind==="let"?"":`<div style="font-size:1.6
 <p><b>आपने जो लिखा</b></p><p style="font-size:.9rem"><span style="color:var(--ok)">हरा = सही</span> &nbsp; <b style="color:var(--bd)">लाल मोटा = गलत</b> &nbsp; <u style="color:var(--ok)">रेखांकित = सही शब्द</u> &nbsp; <s style="color:var(--bd)">कटा हुआ = छूटा</s> &nbsp; <span style="color:var(--am);text-decoration:underline wavy">लहरदार रेखा = फालतू/दोबारा</span></p><div class="rev ${kf||"en"}">${review||'<span style="font:1rem sans-serif">कुछ टाइप नहीं किया गया।</span>'}</div>
 <p><b>कमज़ोर अक्षर (इस बार):</b> ${top.length?top.map(e=>`<span class="chip"><span class="${kf}">${esc(e[0])}</span> ×${e[1]}</span>`).join(""):"कोई नहीं"}</p>
 <div class="r"><button id="rd" class="on">कमज़ोर अक्षरों का Drill</button>${kind==="test"&&N<51?'<button id="rn">अगला Test</button>':kind==="prac"&&PL<51?'<button id="rn">अगला Lesson</button>':""}<button id="rb">दोबारा</button>${kind!=="test"?'<button id="rt2">Tests पर लौटें</button>':""}</div>`;
- $("rd").onclick=startDrill;if($("rn"))$("rn").onclick=()=>kind==="prac"?startPrac(PL+1):pickTest(N+1);
- $("rb").onclick=()=>lastRun();
+ $("rd").onclick=startDrill;if($("rn"))$("rn").onclick=()=>{if(kind==="prac")startPrac(PL+1);else{pickTest(N+1);setZoom(true,true)}};
+ $("rb").onclick=()=>{lastRun();if(kind==="test")setZoom(true,true)};
  if($("rt2"))$("rt2").onclick=()=>setTab("test");
  $("res").style.display="block";$("res").scrollIntoView({behavior:"smooth"})}
 
@@ -317,7 +346,7 @@ function letterWords(it){const en=lang==="en",ch=it[1],r=rng(Date.now()&0xfffff)
 function hiUnitWords(it){const u=it[1],all=[...new Set(HEW.concat(HXW.split(" "),HSW.split(" ")))].filter(okKD),c=w=>w.split(u).length-1;
  if(it[2]==="start"){const a=all.filter(w=>w.startsWith(u)),b=all.filter(w=>!w.startsWith(u)&&w.includes(u)).sort((x,y)=>c(y)-c(x));return a.concat(b).slice(0,Math.max(a.length,24))}
  return all.filter(w=>w.includes(u)&&(u!=="्र"||!/[शत]्र/.test(w))).sort((x,y)=>c(y)-c(x)).slice(0,40)}
-function startLetter(it){kind="let";secs=600;P=letterWords(it);lastRun=()=>startLetter(it);render("Letter Session: "+it[0]+"  |  200 शब्द  |  10 मिनट")}
+function startLetter(it){kind="let";secs=1e9;P=letterWords(it);lastRun=()=>startLetter(it);render("Letter Session: "+it[0]+"  |  200 शब्द  |  कोई Timer नहीं")}
 const durLabel=m=>m===60?"1 घंटा":m===90?"1.5 घंटे":m+" मिनट";
 function startPrac(n){kind="prac";if(n)PL=n;secs=pDur*60;const box=$("wlim"),nw=Math.min(5000,Math.max(10,parseInt(box.value,10)||500));box.value=nw;pWl=twl(PL);
   P=build(lang,nw,pWl,PL*104729+(lang==="en"?11:13)).split(" ");lastRun=()=>startPrac();render("Practice Lesson "+PL+" / 51  |  "+durLabel(pDur)+"  |  "+nw+" शब्द")}
@@ -327,10 +356,10 @@ function letBtns(){const g=$("lgrid");g.innerHTML="";
  let ci=0;const LC=["#1565c0","#6a1b9a","#c84b00","#00796b","#ad1457","#5d4037","#2e7d32","#283593"];grp.forEach(([t,items])=>{const row=document.createElement("div");row.className="r";row.style.cssText="width:100%;margin-bottom:4px";const b=document.createElement("b");b.textContent=t+":";b.style.minWidth="140px";row.appendChild(b);
   items.forEach(it=>{const x=document.createElement("button");x.textContent=it[0];x.style.cssText="min-width:38px;color:#fff;font-weight:700;border-color:transparent;background:"+LC[ci++%LC.length];x.onclick=()=>{g.querySelectorAll("button").forEach(y=>y.style.outline="");x.style.outline="3px solid var(--ink)";startLetter(it)};row.appendChild(x)});g.appendChild(row)})}
 function setTab(t){tab=t;[["tT","test"],["tP","prac"],["tL","let"]].forEach(([i,x])=>$(i).className=x===t?"on":"");
- $("pracbox").style.display=t==="prac"?"flex":"none";$("letbox").style.display=t==="let"?"block":"none";
- if(t==="test")pickTest(nextTest());else if(t==="prac")startPrac();else{letBtns();idle("Letter Session: ऊपर से अक्षर चुनें, 200 शब्द मिलेंगे")}}
-function setLang(l){lang=l;if(tab==="test")pickTest(nextTest());else if(tab==="let"){letBtns();idle("Letter Session: ऊपर से अक्षर चुनें, 200 शब्द मिलेंगे")}else startPrac()}
-function buildPrac(){const d=$("pdur");[5,15,20,30,60,90].forEach(m=>{const b=document.createElement("button");b.textContent=durLabel(m);if(m===5)b.className="on";b.onclick=()=>{pDur=m;Array.from(d.children).forEach(x=>x.className="");b.className="on";startPrac()};d.appendChild(b)})}
+ $("pracbox").style.display=t==="prac"?"flex":"none";$("opts").style.display=t==="test"?"none":"flex";$("strict").checked=t==="let";$("aid").checked=false;$("zm").style.display=$("zf").style.display=t==="prac"?"":"none";$("ps").style.display=t==="prac"?"":"none";if(t!=="prac"&&t!=="test")setZoom(false);$("letbox").style.display=t==="let"?"block":"none";
+ if(t==="test")pickTest(nextTest());else if(t==="prac")startPrac();else{letBtns();idle("Letter Session: ऊपर से अक्षर चुनें, 200 शब्द (कोई Timer नहीं)")}}
+function setLang(l){lang=l;if(tab==="test")pickTest(nextTest());else if(tab==="let"){letBtns();idle("Letter Session: ऊपर से अक्षर चुनें, 200 शब्द (कोई Timer नहीं)")}else startPrac()}
+function buildPrac(){const d=$("pdur");[5,15,20,30,60,90].forEach(m=>{const b=document.createElement("button");b.textContent=durLabel(m);if(m===5)b.className="on";b.onclick=()=>{pDur=m;$("pcust").value="";Array.from(d.children).forEach(x=>x.className="");b.className="on";startPrac()};d.appendChild(b)})}
 let fs=sj("rt_fs").v||1;
 function setFs(v){fs=Math.min(2,Math.max(.6,Math.round(v*10)/10));document.documentElement.style.setProperty("--fs",fs);$("fv").textContent=Math.round(fs*100)+"%";ss("rt_fs",{v:fs})}
 let bold=!!sj("rt_fb").v;
@@ -361,6 +390,25 @@ $("tT").onclick=()=>setTab("test");$("tP").onclick=()=>setTab("prac");$("tL").on
 $("wset").onclick=()=>startPrac();$("wlim").onkeydown=e=>{if(e.key==="Enter")startPrac()};
 $("fb").onclick=()=>setBold(!bold);
 $("fm").onclick=()=>setFs(fs-.1);$("fp").onclick=()=>setFs(fs+.1);
+$("pset").onclick=()=>{const m=Math.min(180,Math.max(1,parseInt($("pcust").value,10)||0));if(!m){$("pcust").focus();return}
+ $("pcust").value=m;pDur=m;Array.from($("pdur").children).forEach(x=>x.className="");startPrac()};
+$("pcust").onkeydown=e=>{if(e.key==="Enter")$("pset").click()};
+const isZ=()=>document.body.classList.contains("zm"),isFS=()=>!!document.fullscreenElement;
+function zlab(){$("zm").textContent=isZ()?"✕ Zoom बंद":"⛶ Zoom";$("zf").textContent=isZ()&&isFS()?"✕ Full Screen बंद":"⛶ Full Screen Zoom"}
+function goFS(){const e=document.documentElement;try{const p=e.requestFullscreen&&e.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(x){}}
+function setZoom(on,full){const was=isZ();
+ if(!on&&isFS())try{const p=document.exitFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(x){}
+ if(was!==!!on){document.body.classList.toggle("zm",!!on);if(!on)window.scrollTo(0,0);$("inp").focus({preventScroll:true})}
+ if(on&&full&&!isFS())goFS();zlab()}
+$("ps").onclick=()=>{const inp=$("inp");
+ if(paused){paused=0;t0+=nowT()-pAt;tick=setInterval(step,250);inp.readOnly=false;$("pt").style.filter="";$("ps").textContent="⏸ Pause";inp.focus({preventScroll:true})}
+ else if(tick&&!done){clearInterval(tick);tick=null;paused=1;pAt=nowT();inp.readOnly=true;$("pt").style.filter="blur(7px)";$("ps").textContent="▶ Resume";inp.blur()}};
+$("aid").onchange=aid;
+$("strict").onchange=()=>{if(!tick&&!paused){sm=kind!=="test"&&kind!=="idle"&&$("strict").checked;if(!sm){lops=[];lc=0;lmis=0}aid()}};
+$("zm").onclick=()=>setZoom(!isZ());
+$("zf").onclick=()=>{if(isZ()&&isFS())setZoom(false);else setZoom(true,true)};
+document.addEventListener("fullscreenchange",()=>{if(!isFS()&&isZ())setZoom(false);zlab()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")setZoom(false)});
 const PH=$("inp").placeholder;
 function init(){setFs(fs);setBold(bold);buildPrac();setTab("test")}
 init();
@@ -399,7 +447,7 @@ function load(n){N=n||N;clearInterval(iv);iv=null;t0=0;done=false;const txt=aNor
   const len=P.reduce((a,v)=>a+v.length,0)/P.length,pr=sj("aiims_"+L());g("aI").textContent="Test "+N+" / 51"+(N===51?" (Final Mock)":"")+" | औसत word length "+len.toFixed(1);
   g("aG").innerHTML="";for(let i=1;i<=51;i++){const b=document.createElement("button");b.textContent=i;if(pr[i]){b.className=pr[i].q?"ach":"low";b.title=pr[i].net+" WPM, "+pr[i].acc+"%"}if(i===N)b.className+=" cur";const k=["#1e88e5","#8e24aa","#fb8c00","#00acc1","#ec407a"][Math.min(4,(i-1)/10|0)];b.style.cssText="width:44px;margin:2px;padding:5px 0;border-bottom:6px solid "+k;if(!pr[i])b.style.borderColor=k;b.onclick=()=>load(i);g("aG").appendChild(b)}}
 function finish(){if(done||!t0)return;done=true;clearInterval(iv);g("aX").readOnly=true;
-  const l=L(),need=l==="en"?35:30,min=Math.max(1/60,Math.min(D(),(Date.now()-t0)/60000)),r=aScore(P,aNorm(g("aX").value,l));
+  const l=L(),need=l==="en"?35:30,min=Math.max(1/60,Math.min(D(),(nowT()-t0)/60000)),r=aScore(P,aNorm(g("aX").value,l));
   const gross=r.strokes/5/min,net=Math.max(0,(r.strokes-50*r.total)/5/min),acc=gross?net/gross*100:0,short=r.strokes<need*5*D(),q=!short&&net>=need;
   rec("AIIMS Test "+N,l,net.toFixed(1),acc.toFixed(1),r.total,r.o,"aO");
   const pr=sj("aiims_"+l);pr[N]={net:net.toFixed(1),acc:acc.toFixed(1),q};ss("aiims_"+l,pr);
@@ -407,7 +455,7 @@ function finish(){if(done||!t0)return;done=true;clearInterval(iv);g("aX").readOn
   g("aO").innerHTML=`<h3 style="color:var(--${q?"ok":"bd"})">${short?"Insufficient Attempt (कम से कम "+need*5*D()+" strokes चाहिए)":q?"Qualified":"Not Qualified"} — Net ${net.toFixed(2)} WPM</h3>
 <table><tr><th>Strokes</th><th>Gross WPM</th><th>Full</th><th>Half</th><th>कुल गलती</th><th>Penalty strokes</th><th>Accuracy</th></tr><tr><td>${r.strokes}</td><td>${gross.toFixed(2)}</td><td>${r.full}</td><td>${r.half}</td><td>${r.total}</td><td>${50*r.total}</td><td>${acc.toFixed(2)}%</td></tr></table>
 <p>लाल = गलत (आगे रेखांकित सही शब्द) · कटा = छूटा · लहरदार = फालतू · नारंगी = half mistake</p><div class="rev">${r.o.map(x=>x.t==="ok"?`<span class="g">${h(x.p)}</span>`:x.t==="om"?`<span class="sk">${h(x.p)}</span>`:x.t==="ext"?`<span class="ex">${h(x.y)}</span>`:`<span class="${x.t==="half"?"hf":"rd"}">${h(x.y)}</span> <span class="fix">${h(x.p)}</span>`).join(" ")}</div>`}
-g("aX").addEventListener("input",()=>{if(t0||done)return;t0=Date.now();iv=setInterval(()=>{const left=Math.max(0,D()*60-Math.floor((Date.now()-t0)/1000));g("aT").textContent=fmt(left);if(!left)finish()},250)});
+g("aX").addEventListener("input",()=>{if(t0||done)return;t0=nowT();iv=setInterval(()=>{const left=Math.max(0,D()*60-Math.floor((nowT()-t0)/1000));g("aT").textContent=fmt(left);if(!left)finish()},250)});
 g("aX").onkeydown=e=>{if(e.key==="Enter")e.preventDefault()};g("aX").onpaste=g("aX").ondrop=e=>e.preventDefault();
 g("aS").onclick=finish;g("aR").onclick=()=>load();g("aL").onchange=g("aD").onchange=()=>load();
 g("tAiims").onclick=()=>{if(tick){clearInterval(tick);tick=null}w.classList.add("am");load()};
@@ -438,15 +486,15 @@ function trainer(el,name,l,min,line,target){stop();el.innerHTML=`<p><b>${name}</
     const at=o.filter(q=>q.t!=="ext").length;if(part&&cur[at]&&cur[at].startsWith(part))c+=part.length;return{o,c,k,n:n+o.filter(q=>q.t==="ext").length,at}};
   const paint=r=>{const sp=B.children;let i=0;for(const q of r.o)if(q.t!=="ext"&&sp[i])sp[i++].className=q.t==="ok"?"wg":"wb";
     for(let j=i;j<sp.length;j++)sp[j].className=j===i?"wc":"";if(sp[i])B.scrollTop=sp[i].offsetTop-B.offsetTop-50};
-  const stat=r=>{const m=Math.max(.05,(Date.now()-t0)/60000),C=chars+r.c,N=all+r.n;return[(C/5/m).toFixed(1),N?((good+r.k)/N*100).toFixed(1):"0",good+r.k]};
+  const stat=r=>{const m=Math.max(.05,(nowT()-t0)/60000),C=chars+r.c,N=all+r.n;return[(C/5/m).toFixed(1),N?((good+r.k)/N*100).toFixed(1):"0",good+r.k]};
   const show=()=>{const r=check(true),[w,a,k]=stat(r);paint(r);g("xS").innerHTML=`<b style="font-size:2rem;color:var(--ac)">${w} WPM</b> &nbsp; Accuracy ${a}% &nbsp; सही शब्द ${k}`};
   const bank=()=>{const r=check(false);chars+=r.c;good+=r.k;all+=r.n;ops.push(...r.o.filter(q=>q.t!=="ok"))};
-  const load=()=>{const left=t0?min*60-(Date.now()-t0)/1000:min*60,f=Math.max(0,1-left/(min*60));stage=f*4|0;cur=line(f);B.innerHTML=cur.map(v=>`<span>${esc(v)}</span>`).join(" ");I.value="";B.scrollTop=0};
-  const end=()=>{if(over||!t0)return;over=true;stop();show();const full=typed().length>=cur.length||Date.now()-t0>=min*60000;bank();I.readOnly=true;const[s,a]=stat({c:0,k:0,n:0}),ok=target&&full&&+s>=target&&+a>=95;
+  const load=()=>{const left=t0?min*60-(nowT()-t0)/1000:min*60,f=Math.max(0,1-left/(min*60));stage=f*4|0;cur=line(f);B.innerHTML=cur.map(v=>`<span>${esc(v)}</span>`).join(" ");I.value="";B.scrollTop=0};
+  const end=()=>{if(over||!t0)return;over=true;stop();show();const full=typed().length>=cur.length||nowT()-t0>=min*60000;bank();I.readOnly=true;const[s,a]=stat({c:0,k:0,n:0}),ok=target&&full&&+s>=target&&+a>=95;
     g("xS").innerHTML=`<b style="font-size:2rem">${s} WPM</b> · Accuracy ${a}% · सही शब्द ${good}`+(target?ok?" · Level पास":" · Level दोबारा करें (लक्ष्य "+target+" WPM, 95%, पूरे शब्द या पूरा समय)":"");
     const lm=name.match(/^Booster Level (\d+)/);if(lm&&full){const q=sj("lvc_"+l),n=lm[1];q[n]=+a;ss("lvc_"+l,q);const x=g("lv"+n);if(x){x.className=+a>98?"ach":"low";x.style.borderTopColor=x.style.borderLeftColor=x.style.borderRightColor=""}}
     if(ok){const p=sj("lv_"+l);p[target]=1;ss("lv_"+l,p)}rec(name,l,s,a,all-good,ops)};
-  I.oninput=()=>{if(over)return;if(!t0){t0=Date.now();iv=setInterval(()=>{const r=Math.max(0,Math.ceil(min*60-(Date.now()-t0)/1000));g("xT").textContent=(r/60|0)+":"+String(r%60).padStart(2,"0");
+  I.oninput=()=>{if(over)return;if(!t0){t0=nowT();iv=setInterval(()=>{const r=Math.max(0,Math.ceil(min*60-(nowT()-t0)/1000));g("xT").textContent=(r/60|0)+":"+String(r%60).padStart(2,"0");
         if(!r)return end();if(!target&&Math.min(3,(1-r/(min*60))*4|0)>stage){bank();load()}show()},500)}
     show();if(/\s$/.test(I.value)&&typed().length>=cur.length){if(target)end();else{bank();load()}}};
   I.onpaste=I.ondrop=e=>e.preventDefault();g("xE").onclick=end;g("xT").textContent=min+":00";load();I.focus({preventScroll:true})}
