@@ -69,6 +69,9 @@ body.zm #pt{flex:1 1 0;min-height:0;height:auto}
 body.zm #inp{flex:1 1 0;min-height:0;height:auto;margin-top:0}
 body.zm #live{flex:none;min-height:0;margin:0!important}
 #xT{display:none!important}
+#wc{display:none}
+body.zm #wc.on{display:block;order:-1;flex:none;font-weight:700;font-size:.95rem;white-space:nowrap}
+@media(max-width:640px){body.zm .bl{display:none}body.zm #tm{font-size:1.05rem}body.zm #wc.on{font-size:.85rem}body.zm #tp .r button{padding:3px 5px;font-size:.75rem}body.zm #zf{display:none!important}}
 </style>
 </head>
 <body>
@@ -95,7 +98,7 @@ body.zm #live{flex:none;min-height:0;margin:0!important}
  </div>
 </div>
 <div class="p" id="tp">
- <div class="r" style="margin-bottom:6px"><div class="r"><button id="fm" title="Font छोटा करें">A-</button><span id="fv" style="min-width:44px;text-align:center">100%</span><button id="fp" title="Font बड़ा करें">A+</button><button id="fb" title="Bold चालू / बंद" style="font-weight:700">B</button></div><div id="info" style="font-weight:600;font-size:.9rem;flex:1;min-width:200px;text-align:center"></div><div class="r"><button id="ps" title="Timer रोकें / चालू करें" style="display:none">⏸ Pause</button><button id="zm" title="Zoom: आधी screen passage, आधी typing (Esc से बाहर)" style="display:none">⛶ Zoom</button><button id="zf" title="Complete Zoom: browser का पूरा full screen + आधी/आधी screen (Esc से बाहर)" style="display:none">⛶ Full Screen Zoom</button><button id="sub" class="on">Submit</button><button id="rst">Reset</button></div><div id="tm">10:00</div></div>
+ <div class="r" style="margin-bottom:6px"><div class="r"><button id="fm" title="Font छोटा करें">A-</button><span id="fv" style="min-width:44px;text-align:center">100%</span><button id="fp" title="Font बड़ा करें">A+</button><button id="fb" title="Bold चालू / बंद" style="font-weight:700">B</button></div><div id="info" style="font-weight:600;font-size:.9rem;flex:1;min-width:200px;text-align:center"></div><div class="r"><button id="ps" title="Timer रोकें / चालू करें" style="display:none">⏸<span class="bl"> Pause</span></button><button id="zm" title="Zoom: आधी screen passage, आधी typing (Esc से बाहर)" style="display:none">⛶ Zoom</button><button id="zf" title="Complete Zoom: browser का पूरा full screen + आधी/आधी screen (Esc से बाहर)" style="display:none">⛶ Full Screen Zoom</button><button id="sub" class="on">Submit</button><button id="rst">Reset</button></div><div id="tm">10:00</div><div id="wc"></div></div>
  <div id="pt"></div>
  <textarea id="inp" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="यहाँ टाइप करें। पहला अक्षर दबाते ही समय शुरू होगा।"></textarea>
  <div id="live" style="margin-top:4px;color:var(--mu);font-size:.9rem;min-height:1.2em"></div>
@@ -248,7 +251,7 @@ function cdiff(p,y,cb){const a=Array.from(p),b=Array.from(y),n=a.length,m=b.leng
   else if(i>0&&D[i][j]===D[i-1][j]+1){cb(a[i-1]);i--}else j--}}
 
 /* ---------- app state ---------- */
-let lang="en",N=1,kind="test",tab="test",P=[],secs=600,t0=0,tick=null,done=false,lock="",prevV="",dr=[],tgt=9,spans=[],pDur=5,pWl=5,PL=1,bs=0,lastRun=()=>{},lops=[],lc=0,lmis=0,sm=false,paused=0,pAt=0;
+let lang="en",N=1,kind="test",tab="test",P=[],secs=600,t0=0,tick=null,done=false,lock="",prevV="",dr=[],tgt=9,spans=[],pDur=5,pWl=5,PL=1,bs=0,lastRun=()=>{},lops=[],lc=0,lmis=0,sm=false,paused=0,pAt=0,cb={y:0,p:0,ok:0},wcK=-1,wcR=0;
 const mmss=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
 function rt(){return sj("rt_"+lang)}
 function nextTest(){const p=rt();for(let i=1;i<=51;i++)if(!p[i])return i;return 51}
@@ -257,7 +260,7 @@ function grid(){const g=$("grid"),pr=kind==="prac",p=pr?sj("pl_"+lang):rt();g.in
    if(x){b.className=pr?(x.a>=95?"ach":"qual"):x.m>23?"ach":"low";b.title=pr?x.a+"% accuracy, "+x.n+" WPM":x.m+" marks"}else b.title=pr?"Practice Lesson "+i:"Target "+target(i)+" marks";
    if(i===(pr?PL:N)&&(pr||kind==="test"))b.className+=" cur";b.onclick=()=>{if(pr)startPrac(i);else{pickTest(i);setZoom(true,true)}};g.appendChild(b)}}
 function render(info){clearInterval(tick);tick=null;done=false;lock="";prevV="";
- const inp=$("inp"),pt=$("pt");inp.value="";bs=0;t0=0;lops=[];lc=0;lmis=0;sm=kind!=="test"&&kind!=="idle"&&$("strict").checked;paused=0;$("ps").textContent="⏸ Pause";pt.style.filter="";$("tm").style.display=kind==="let"?"none":"";inp.readOnly=false;inp.placeholder=PH;inp.className=pt.className=lang;
+ const inp=$("inp"),pt=$("pt");inp.value="";bs=0;t0=0;lops=[];lc=0;lmis=0;cb={y:0,p:0,ok:0};wcK=-1;wcR=0;sm=kind!=="test"&&kind!=="idle"&&$("strict").checked;paused=0;$("ps").innerHTML="⏸<span class=bl> Pause</span>";pt.style.filter="";$("tm").style.display=kind==="let"?"none":"";inp.readOnly=false;inp.placeholder=PH;inp.className=pt.className=lang;
  pt.innerHTML=P.map(w=>"<span>"+esc(w)+"</span>").join(" ");spans=Array.from(pt.children);pt.scrollTop=0;
  $("info").innerHTML=esc(info)+(P.length?"  |  <b>Word length: "+wlen(P).toFixed(2)+"</b>":"");$("tm").textContent=mmss(secs);$("live").textContent="";$("res").style.display="none";
  $("ben").className=lang==="en"?"on":"";$("bkd").className=lang==="kd"?"on":"";$("bdr").className=kind==="drill"?"on":"";
@@ -267,7 +270,18 @@ function hasFont(n){const c=document.createElement("canvas").getContext("2d"),t=
 function pickTest(n){kind="test";N=n;tgt=target(n);secs=600;lastRun=()=>pickTest(n);
  P=build(lang,lang==="en"?500:400,twl(n),n*7919+(lang==="en"?5:9)).split(" ");
  render("Test "+n+" / 51  |  Level "+Math.min(n,50)+(n===51?" (Final Mock)":"")+"  |  Target "+tgt+" अंक  |  "+(lang==="en"?"500 शब्द, 0.05":"400 शब्द, 0.0625")+" अंक प्रति सही शब्द")}
-function aid(){const LS=sm,v=$("inp").value,Y=v.split(/\s+/).filter(Boolean),c=LS?lc:Y.length-(/\s$/.test(v)||!v?0:1),on=$("aid").checked&&kind!=="test";
+function liveOk(Yc){
+ while(Yc.length-cb.y>150){const seg=Yc.slice(cb.y,cb.y+100),ops=align(P.slice(cb.p,cb.p+170),seg);
+  cb.ok+=ops.filter(o=>o.t==="ok").length;cb.p+=ops.filter(o=>o.t!=="ext").length;cb.y+=100}
+ const tail=Yc.slice(cb.y),ops=align(P.slice(cb.p,cb.p+tail.length+60),tail);
+ return cb.ok+ops.filter(o=>o.t==="ok").length}
+function wcUpd(){const w=$("wc");if(kind!=="prac"){w.className="";return}
+ w.className="on";let tot,R,W;
+ if(sm){tot=lops.length;R=lc;W=lmis}
+ else{const v=$("inp").value,Y=v.split(/\s+/).filter(Boolean),cc=Y.length-(/\s$/.test(v)||!v?0:1);tot=cc;
+  if(cc!==wcK){wcK=cc;wcR=cc?liveOk(Y.slice(0,cc)):0}R=wcR;W=tot-R}
+ w.innerHTML="<span class=bl>शब्द: </span>"+tot+" · <span style='color:var(--ok)'>✓<span class=bl> R:</span> "+R+"</span> · <span style='color:var(--bd)'>✗<span class=bl> W:</span> "+W+"</span>"}
+function aid(){wcUpd();const LS=sm,v=$("inp").value,Y=v.split(/\s+/).filter(Boolean),c=LS?lc:Y.length-(/\s$/.test(v)||!v?0:1),on=$("aid").checked&&kind!=="test";
  spans.forEach((s,i)=>s.className=on&&i===c?"cur":"");
  if(on&&spans[c])spans[c].scrollIntoView({block:"nearest"});
  if(LS)$("live").innerHTML="सही शब्द: "+lc+"  |  <span id='lbad'>गलत कोशिशें: "+lmis+"</span>  |  शब्द सही टाइप होने पर ही आगे बढ़ेगा";
@@ -394,15 +408,15 @@ $("pset").onclick=()=>{const m=Math.min(180,Math.max(1,parseInt($("pcust").value
  $("pcust").value=m;pDur=m;Array.from($("pdur").children).forEach(x=>x.className="");startPrac()};
 $("pcust").onkeydown=e=>{if(e.key==="Enter")$("pset").click()};
 const isZ=()=>document.body.classList.contains("zm"),isFS=()=>!!document.fullscreenElement;
-function zlab(){$("zm").textContent=isZ()?"✕ Zoom बंद":"⛶ Zoom";$("zf").textContent=isZ()&&isFS()?"✕ Full Screen बंद":"⛶ Full Screen Zoom"}
+function zlab(){$("zm").innerHTML=isZ()?"✕<span class=bl> Zoom बंद</span>":"⛶ Zoom";$("zf").textContent=isZ()&&isFS()?"✕ Full Screen बंद":"⛶ Full Screen Zoom"}
 function goFS(){const e=document.documentElement;try{const p=e.requestFullscreen&&e.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(x){}}
 function setZoom(on,full){const was=isZ();
  if(!on&&isFS())try{const p=document.exitFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(x){}
  if(was!==!!on){document.body.classList.toggle("zm",!!on);if(!on)window.scrollTo(0,0);$("inp").focus({preventScroll:true})}
  if(on&&full&&!isFS())goFS();zlab()}
 $("ps").onclick=()=>{const inp=$("inp");
- if(paused){paused=0;t0+=nowT()-pAt;tick=setInterval(step,250);inp.readOnly=false;$("pt").style.filter="";$("ps").textContent="⏸ Pause";inp.focus({preventScroll:true})}
- else if(tick&&!done){clearInterval(tick);tick=null;paused=1;pAt=nowT();inp.readOnly=true;$("pt").style.filter="blur(7px)";$("ps").textContent="▶ Resume";inp.blur()}};
+ if(paused){paused=0;t0+=nowT()-pAt;tick=setInterval(step,250);inp.readOnly=false;$("pt").style.filter="";$("ps").innerHTML="⏸<span class=bl> Pause</span>";inp.focus({preventScroll:true})}
+ else if(tick&&!done){clearInterval(tick);tick=null;paused=1;pAt=nowT();inp.readOnly=true;$("pt").style.filter="blur(7px)";$("ps").innerHTML="▶<span class=bl> Resume</span>";inp.blur()}};
 $("aid").onchange=aid;
 $("strict").onchange=()=>{if(!tick&&!paused){sm=kind!=="test"&&kind!=="idle"&&$("strict").checked;if(!sm){lops=[];lc=0;lmis=0}aid()}};
 $("zm").onclick=()=>setZoom(!isZ());
