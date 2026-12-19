@@ -46,6 +46,13 @@ select{font:inherit;color:var(--ink);background:var(--pn);border:1px solid var(-
 .rev .ex{color:var(--am)}
 .info h2{font-size:1.15rem;margin:4px 0}.info h3{font-size:1rem;margin:12px 0 2px}.info{line-height:1.7;max-width:900px;margin:0 auto 8px}
 nav a,footer a,.info a{color:var(--ac);margin-right:14px}footer{text-align:center;padding:10px;font-size:.9rem}
+#aiims{display:none}.w.am>#aiims{display:block}.w.am>.p:not(.info):not(#aiims){display:none!important}
+#aG{display:flex;flex-wrap:wrap;gap:4px}#aG button{min-width:44px}.atxt{display:block;width:100%;box-sizing:border-box;height:220px;overflow:auto;font:1.2rem/1.9 Mangal,"Nirmala UI",Consolas,monospace;padding:10px;margin:8px 0;border:1px solid var(--ln);border-radius:6px;background:var(--pn);color:var(--ink);user-select:none}textarea.atxt{user-select:text}.rev .hf{color:var(--am)}.rev .rd{color:var(--bd);font-weight:700}
+#xp{display:none}.w.xm>#xp{display:block}.w.xm>.p:not(.info):not(#xp){display:none!important}#xg{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.xf.en{font-family:Consolas,monospace}.xf.kd{font-family:"Kruti Dev 010","Devlys 010";font-size:1.25em}.xf.hi{font-family:Mangal,"Nirmala UI"}#xL,#xI{display:block;width:100%;box-sizing:border-box;padding:10px;margin:8px 0;border:1px solid var(--ln);border-radius:6px;background:var(--pn);color:var(--ink);font-size:1.4rem;line-height:1.8}
+#xL{height:220px;overflow:auto}#xL .wg{color:var(--ok)}#xL .wb{color:var(--bd);text-decoration:line-through}#xL .wc{text-decoration:underline;font-weight:700}
+#xg button.ach{background:var(--okb);color:var(--ok);font-weight:700;border-top-color:var(--ok);border-left-color:var(--ok);border-right-color:var(--ok)}#xg button.low{background:var(--bd);color:#fff;font-weight:700}
+nav #tRssb{background:#1565c0;border-color:#1565c0;color:#fff;font-weight:700}nav #tAiims{background:#00796b;border-color:#00796b;color:#fff;font-weight:700}nav #tb{background:#c84b00;border-color:#c84b00;color:#fff;font-weight:700}nav #tv{background:#6a1b9a;border-color:#6a1b9a;color:#fff;font-weight:700}nav #th{background:#ad1457;border-color:#ad1457;color:#fff;font-weight:700}nav button.sel{outline:3px solid var(--ink);outline-offset:1px}#aG button.ach{background:var(--okb);color:var(--ok);font-weight:700}#aG button.low{background:var(--bd);color:#fff;font-weight:700}
 </style>
 </head>
 <body>
@@ -97,7 +104,7 @@ nav a,footer a,.info a{color:var(--ac);margin-right:14px}footer{text-align:cente
 <h3>संपर्क</h3><p>इस policy से जुड़े सवालों के लिए नीचे Contact Us देखें। बदलाव इसी page पर प्रकाशित होंगे।</p></section>
 
 <section class="p info" id="disclaimer"><h2>Disclaimer / Copyright</h2>
-<p>यह एक स्वतंत्र practice tool है। इसका RSSB, राजस्थान सरकार या किसी सरकारी संस्था से कोई आधिकारिक संबंध नहीं है। इसका content और structure AI की सहायता से तैयार किया गया है, इसलिए गलतियाँ हो सकती हैं। यहाँ के अंक वास्तविक परीक्षा के परिणाम की गारंटी नहीं हैं।</p>
+<p>यह एक स्वतंत्र practice tool है। इसका RSSB, AIIMS, राजस्थान सरकार या किसी सरकारी संस्था से कोई आधिकारिक संबंध नहीं है। इसका content और structure AI की सहायता से तैयार किया गया है, इसलिए गलतियाँ हो सकती हैं। यहाँ के अंक वास्तविक परीक्षा के परिणाम की गारंटी नहीं हैं।</p>
 <p>© 2026 RSSB LDC Typing Practice. Font और अन्य नाम उनके स्वामियों के हैं।</p></section>
 
 <section class="p info" id="contact"><h2>Contact Us</h2>
@@ -228,7 +235,7 @@ function rt(){return sj("rt_"+lang)}
 function nextTest(){const p=rt();for(let i=1;i<=51;i++)if(!p[i])return i;return 51}
 function grid(){const g=$("grid"),pr=kind==="prac",p=pr?sj("pl_"+lang):rt();g.innerHTML="";g.style.display=pr||kind==="test"?"grid":"none";
   for(let i=1;i<=51;i++){const b=document.createElement("button"),x=p[i];b.textContent=i===51&&!pr?"51★":i;
-   if(x){b.className=pr?(x.a>=95?"ach":"qual"):x.m>=target(i)?"ach":x.m>=9?"qual":"low";b.title=pr?x.a+"% accuracy, "+x.n+" WPM":x.m+" marks"}else b.title=pr?"Practice Lesson "+i:"Target "+target(i)+" marks";
+   if(x){b.className=pr?(x.a>=95?"ach":"qual"):x.m>23?"ach":"low";b.title=pr?x.a+"% accuracy, "+x.n+" WPM":x.m+" marks"}else b.title=pr?"Practice Lesson "+i:"Target "+target(i)+" marks";
    if(i===(pr?PL:N)&&(pr||kind==="test"))b.className+=" cur";b.onclick=()=>pr?startPrac(i):pickTest(i);g.appendChild(b)}}
 function render(info){clearInterval(tick);tick=null;done=false;lock="";prevV="";
  const inp=$("inp"),pt=$("pt");inp.value="";bs=0;inp.readOnly=false;inp.placeholder=PH;inp.className=pt.className=lang;
@@ -270,7 +277,8 @@ function finish(){if(done)return;done=true;clearInterval(tick);tick=null;$("inp"
  const k="rw_"+lang,W=sj(k);for(const c in tw)W[c]=(W[c]||0)+tw[c];
  let drMsg="";if(kind==="drill"){if(acc>=95&&Y.length>=P.length*.8){dr.forEach(c=>{if(W[c])W[c]=Math.floor(W[c]/2)});drMsg="<p style='color:var(--ok)'><b>शाबाश!</b> 95%+ Accuracy, इन अक्षरों की गलती-गिनती आधी कर दी गई।</p>"}else drMsg="<p style='color:var(--bd)'>Drill में 95%+ Accuracy लानी है। फिर कोशिश करें।</p>"}
  ss(k,W);grid();
- const review=ops.map(o=>o.t==="ok"?`<span class="g">${esc(o.p)}</span>`:o.t==="sub"?`<span class="rd">${esc(o.y)}</span> <span class="fix">${esc(o.p)}</span>`:o.t==="om"?`<span class="sk">${esc(o.p)}</span>`:`<span class="ex">${esc(o.y)}</span>`).join(" ");
+ rec("RSSB "+(kind==="test"?"Test "+N:kind),lang,wpm,acc,sb+om,ops,"res");
+  const review=ops.map(o=>o.t==="ok"?`<span class="g">${esc(o.p)}</span>`:o.t==="sub"?`<span class="rd">${esc(o.y)}</span> <span class="fix">${esc(o.p)}</span>`:o.t==="om"?`<span class="sk">${esc(o.p)}</span>`:`<span class="ex">${esc(o.y)}</span>`).join(" ");
   const top=Object.entries(tw).sort((a,b)=>b[1]-a[1]).slice(0,8);
  const title=kind==="test"?"Test "+N+" ("+(en?"English":"हिंदी")+")":kind==="drill"?"Weak Letter Drill":kind==="prac"?"Practice "+durLabel(secs/60)+" ("+(en?"English":"हिंदी")+")":kind==="let"?"Letter Session":"अपना Passage";
  $("res").innerHTML=`<h2 style="margin:0 0 8px;font-size:1.2rem">${title} - परिणाम</h2>
@@ -316,8 +324,8 @@ function startPrac(n){kind="prac";if(n)PL=n;secs=pDur*60;const box=$("wlim"),nw=
 function idle(msg){kind="idle";P=[];render(msg);$("inp").readOnly=true;$("inp").placeholder=""}
 function letBtns(){const g=$("lgrid");g.innerHTML="";
  const grp=lang==="en"?[["अक्षर",[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(c=>[c,c,"start"])]]:HU;
- grp.forEach(([t,items])=>{const row=document.createElement("div");row.className="r";row.style.cssText="width:100%;margin-bottom:4px";const b=document.createElement("b");b.textContent=t+":";b.style.minWidth="140px";row.appendChild(b);
-  items.forEach(it=>{const x=document.createElement("button");x.textContent=it[0];x.style.minWidth="38px";x.onclick=()=>startLetter(it);row.appendChild(x)});g.appendChild(row)})}
+ let ci=0;const LC=["#1565c0","#6a1b9a","#c84b00","#00796b","#ad1457","#5d4037","#2e7d32","#283593"];grp.forEach(([t,items])=>{const row=document.createElement("div");row.className="r";row.style.cssText="width:100%;margin-bottom:4px";const b=document.createElement("b");b.textContent=t+":";b.style.minWidth="140px";row.appendChild(b);
+  items.forEach(it=>{const x=document.createElement("button");x.textContent=it[0];x.style.cssText="min-width:38px;color:#fff;font-weight:700;border-color:transparent;background:"+LC[ci++%LC.length];x.onclick=()=>{g.querySelectorAll("button").forEach(y=>y.style.outline="");x.style.outline="3px solid var(--ink)";startLetter(it)};row.appendChild(x)});g.appendChild(row)})}
 function setTab(t){tab=t;[["tT","test"],["tP","prac"],["tL","let"]].forEach(([i,x])=>$(i).className=x===t?"on":"");
  $("pracbox").style.display=t==="prac"?"flex":"none";$("letbox").style.display=t==="let"?"block":"none";
  if(t==="test")pickTest(nextTest());else if(t==="prac")startPrac();else{letBtns();idle("Letter Session: ऊपर से अक्षर चुनें, 200 शब्द मिलेंगे")}}
@@ -356,6 +364,136 @@ $("fm").onclick=()=>setFs(fs-.1);$("fp").onclick=()=>setFs(fs+.1);
 const PH=$("inp").placeholder;
 function init(){setFs(fs);setBold(bold);buildPrac();setTab("test")}
 init();
+</script>
+<script>
+const AE=["The hospital administration|The medical superintendent|The recruitment committee|The accounts department|The registration counter|The pharmacy division|The nursing directorate|The establishment section|The examination authority|The purchase committee|The biomedical engineering unit|The central records office",
+"carefully maintains|regularly examines|promptly processes|thoroughly verifies|systematically updates|officially circulates|periodically reviews|accurately compiles|immediately forwards|formally approves",
+"the attendance registers|the patient admission records|the procurement proposals|the confidential correspondence|the laboratory requisitions|the departmental budget estimates|the employee service documents|the equipment maintenance schedules|the quarterly performance statements|the reimbursement applications",
+"according to government regulations.|before the prescribed deadline.|for transparent administration.|during every financial year.|under the supervision of senior officers.|to improve healthcare services.|after obtaining necessary permission.|with complete accuracy and responsibility.|through the computerised management system.|following established institutional guidelines."];
+const AH=["चिकित्सालय प्रशासन के अधिकारी|भर्ती समिति के सदस्य|लेखा विभाग के कर्मचारी|पंजीकरण काउंटर के सहायक|औषधि भंडार के प्रभारी|स्थापना अनुभाग के लिपिक|नर्सिंग निदेशालय के अधीक्षक|क्रय समिति के पदाधिकारी|अभिलेख कार्यालय के कर्मचारी|परीक्षा प्राधिकरण के विशेषज्ञ",
+"उपस्थिति पंजिकाओं|रोगियों के प्रवेश अभिलेखों|खरीद संबंधी प्रस्तावों|गोपनीय पत्राचार|प्रयोगशाला की मांगपत्रियों|विभागीय बजट अनुमानों|कर्मचारियों के सेवा दस्तावेजों|उपकरण रखरखाव कार्यक्रमों|त्रैमासिक प्रगति विवरणों|प्रतिपूर्ति आवेदनपत्रों",
+"सावधानीपूर्वक निरीक्षण करते हैं।|नियमानुसार सत्यापन करते हैं।|निर्धारित समयसीमा में निस्तारण करते हैं।|पारदर्शितापूर्वक मूल्यांकन करते हैं।|कम्प्यूटरीकृत प्रणाली द्वारा अद्यतन करते हैं।|उत्तरदायित्वपूर्वक परीक्षण करते हैं।|आवश्यकतानुसार पुनरावलोकन करते हैं।|प्रतिदिन व्यवस्थित संकलन करते हैं।"];
+function aPass(lang,n){let x=n*7919+(lang==="en"?3:5);const r=a=>{x=(x*48271)%2147483647;return a[x%a.length]},B=(lang==="en"?AE:AH).map(v=>v.split("|"));let out=[],w=0;
+  while(w<1000){const t=lang==="en"?B.map(r).join(" "):r(B[0])+" "+r(B[1])+" का "+r(B[2]);const u=lang==="en"&&out.length%3?t+" "+r(["It is the duty of all of us to do the job on time.","We must see that no file is left on the desk for long.","All the staff are told to note this and act as per the rule.","If you have any doubt, you may ask the head of your unit.","This is a key part of the day to day work in the office."]):t;out.push(u);w+=u.split(" ").length}return out.join(" ")}
+const aNorm=(t,l)=>{t=t.normalize("NFC").replace(/[\u200c\u200d]/g,"");return l==="hi"?t.replace(/\s+([।?])/g,"$1"):t};
+function aScore(P,text){const Y=text.trim().split(/\s+/).filter(Boolean),o=align(P,Y),bare=t=>t.replace(/[.,;:!?।'"()\-]/g,"");
+  for(let i=0;i<o.length-1;i++){const a=o[i],b=o[i+1];
+    const join=(a.t==="om"&&b.t==="sub"&&b.y===a.p+b.p)?{t:"half",y:b.y,p:a.p+" "+b.p}:(a.t==="sub"&&b.t==="om"&&a.y===a.p+b.p)?{t:"half",y:a.y,p:a.p+" "+b.p}:
+      (a.t==="ext"&&b.t==="sub"&&a.y+b.y===b.p)?{t:"half",y:a.y+" "+b.y,p:b.p}:(a.t==="sub"&&b.t==="ext"&&a.y+b.y===a.p)?{t:"half",y:a.y+" "+b.y,p:a.p}:null;
+    if(join)o.splice(i,2,join)}
+  let full=0,half=0;
+  for(const q of o){if(q.t==="om"||q.t==="ext")full++;else if(q.t==="half")half++;
+    else if(q.t==="sub"){const p=bare(q.p),y=bare(q.y);
+      if(p.toLowerCase()!==y.toLowerCase())full++;else{const h=(p!==y?1:0)+(q.p.replace(p,"")!==q.y.replace(y,"")||(p===y)?1:0);half+=h;q.t="half"}}}
+  half+=(text.trim().match(/\S {2,}(?=\S)/g)||[]).length;
+  return{o,full,half,total:full+half/2,strokes:text.trim().length}}
+(()=>{const w=document.querySelector(".w"),nav=w.querySelector("nav"),box=document.createElement("div");box.id="aiims";box.className="p";
+nav.insertAdjacentHTML("afterbegin",'<button id="tRssb">RSSB LDC</button> <button id="tAiims">AIIMS CRE Typing</button> ');nav.after(box);
+box.innerHTML=`<h2>AIIMS CRE – LDC / UDC Typing Skill Test</h2>
+<p>Official scheme (Notice 17/2025): 15 मिनट · English 35 WPM या हिंदी 30 WPM · हिंदी Mangal + InScript · Backspace allowed · Full mistake: छूटा, गलत, फालतू/दोहराया शब्द, spelling · Half mistake: spacing, punctuation, capital · हर full mistake पर 50 strokes कटते हैं।</p>
+<p><select id="aL"><option value="en">English</option><option value="hi">हिंदी (Mangal InScript)</option></select> <select id="aD"><option value="15">15 मिनट (scheme)</option><option value="10">10 मिनट</option></select> <button id="aS">Submit</button> <button id="aR">Reset</button> <b id="aT" style="font-size:1.4rem"></b></p>
+<div id="aG"></div><p id="aI"></p><div id="aP" class="atxt"></div><textarea id="aX" class="atxt" spellcheck="false" autocomplete="off" placeholder="यहाँ टाइप करें / Type here"></textarea><div id="aO"></div>`;
+const g=id=>document.getElementById(id);let N=1,P=[],t0=0,iv=null,done=false;
+const L=()=>g("aL").value,D=()=>+g("aD").value,fmt=v=>String(v/60|0).padStart(2,"0")+":"+String(v%60).padStart(2,"0");
+function load(n){N=n||N;clearInterval(iv);iv=null;t0=0;done=false;const txt=aNorm(aPass(L(),N),L());P=txt.split(" ");g("aP").textContent=txt;g("aP").scrollTop=0;g("aX").value="";g("aX").readOnly=false;g("aO").innerHTML="";g("aT").textContent=fmt(D()*60);
+  const len=P.reduce((a,v)=>a+v.length,0)/P.length,pr=sj("aiims_"+L());g("aI").textContent="Test "+N+" / 51"+(N===51?" (Final Mock)":"")+" | औसत word length "+len.toFixed(1);
+  g("aG").innerHTML="";for(let i=1;i<=51;i++){const b=document.createElement("button");b.textContent=i;if(pr[i]){b.className=pr[i].q?"ach":"low";b.title=pr[i].net+" WPM, "+pr[i].acc+"%"}if(i===N)b.className+=" cur";const k=["#1e88e5","#8e24aa","#fb8c00","#00acc1","#ec407a"][Math.min(4,(i-1)/10|0)];b.style.cssText="width:44px;margin:2px;padding:5px 0;border-bottom:6px solid "+k;if(!pr[i])b.style.borderColor=k;b.onclick=()=>load(i);g("aG").appendChild(b)}}
+function finish(){if(done||!t0)return;done=true;clearInterval(iv);g("aX").readOnly=true;
+  const l=L(),need=l==="en"?35:30,min=Math.max(1/60,Math.min(D(),(Date.now()-t0)/60000)),r=aScore(P,aNorm(g("aX").value,l));
+  const gross=r.strokes/5/min,net=Math.max(0,(r.strokes-50*r.total)/5/min),acc=gross?net/gross*100:0,short=r.strokes<need*5*D(),q=!short&&net>=need;
+  rec("AIIMS Test "+N,l,net.toFixed(1),acc.toFixed(1),r.total,r.o,"aO");
+  const pr=sj("aiims_"+l);pr[N]={net:net.toFixed(1),acc:acc.toFixed(1),q};ss("aiims_"+l,pr);
+  const h=v=>v.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  g("aO").innerHTML=`<h3 style="color:var(--${q?"ok":"bd"})">${short?"Insufficient Attempt (कम से कम "+need*5*D()+" strokes चाहिए)":q?"Qualified":"Not Qualified"} — Net ${net.toFixed(2)} WPM</h3>
+<table><tr><th>Strokes</th><th>Gross WPM</th><th>Full</th><th>Half</th><th>कुल गलती</th><th>Penalty strokes</th><th>Accuracy</th></tr><tr><td>${r.strokes}</td><td>${gross.toFixed(2)}</td><td>${r.full}</td><td>${r.half}</td><td>${r.total}</td><td>${50*r.total}</td><td>${acc.toFixed(2)}%</td></tr></table>
+<p>लाल = गलत (आगे रेखांकित सही शब्द) · कटा = छूटा · लहरदार = फालतू · नारंगी = half mistake</p><div class="rev">${r.o.map(x=>x.t==="ok"?`<span class="g">${h(x.p)}</span>`:x.t==="om"?`<span class="sk">${h(x.p)}</span>`:x.t==="ext"?`<span class="ex">${h(x.y)}</span>`:`<span class="${x.t==="half"?"hf":"rd"}">${h(x.y)}</span> <span class="fix">${h(x.p)}</span>`).join(" ")}</div>`}
+g("aX").addEventListener("input",()=>{if(t0||done)return;t0=Date.now();iv=setInterval(()=>{const left=Math.max(0,D()*60-Math.floor((Date.now()-t0)/1000));g("aT").textContent=fmt(left);if(!left)finish()},250)});
+g("aX").onkeydown=e=>{if(e.key==="Enter")e.preventDefault()};g("aX").onpaste=g("aX").ondrop=e=>e.preventDefault();
+g("aS").onclick=finish;g("aR").onclick=()=>load();g("aL").onchange=g("aD").onchange=()=>load();
+g("tAiims").onclick=()=>{if(tick){clearInterval(tick);tick=null}w.classList.add("am");load()};
+g("tRssb").onclick=()=>{clearInterval(iv);w.classList.remove("am");pickTest(1)};})();
+</script>
+<script>
+const hist=()=>{try{return JSON.parse(localStorage.getItem("hist"))||[]}catch(e){return[]}};
+function miss(p,y){const m=[...p].map(()=>Array(y.length+1).fill(0));m.push(Array(y.length+1).fill(0));
+  for(let i=p.length-1;i>=0;i--)for(let j=y.length-1;j>=0;j--)m[i][j]=p[i]===y[j]?m[i+1][j+1]+1:Math.max(m[i+1][j],m[i][j+1]);
+  const out=[];for(let i=0,j=0;i<p.length;){if(p[i]===y[j]){i++;j++}else if(j<y.length&&m[i][j+1]>=m[i+1][j])j++;else out.push(p[i++])}return out}
+function rec(src,l,w,a,m,ops,box){const c={},x=[];for(const o of ops)if(o.t!=="ok"&&o.p){x.push(o.p);if(o.y)for(const k of miss(o.p,o.y))c[k]=(c[k]||0)+1}
+  const h=hist();h.push({d:Date.now(),s:src,l,w:+w,a:+a,m,c,x:x.slice(0,60)});try{localStorage.setItem("hist",JSON.stringify(h.slice(-200)))}catch(e){}
+  if(box)setTimeout(()=>{const b=document.createElement("button");b.className="on";b.textContent="Review करें + 10 मिनट अभ्यास";b.onclick=()=>openX("rev",l);document.getElementById(box).appendChild(b)})}
+(()=>{const w=document.querySelector(".w"),nav=w.querySelector("nav"),box=document.createElement("div");box.id="xp";box.className="p";
+document.getElementById("aiims").before(box);
+document.getElementById("tAiims").insertAdjacentHTML("afterend",' <button id="tb">Speed Booster</button> <button id="tv">Review</button> <button id="th">My History</button> ');
+const TB=["tRssb","tAiims","tb","tv","th"],sel=id=>TB.forEach(t=>g2(t).classList.toggle("sel",t===id)),g2=id=>document.getElementById(id);
+TB.forEach(t=>g2(t).addEventListener("click",()=>sel(t)));sel("tRssb");
+const g=id=>document.getElementById(id),esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+let iv=null,view="bst",L="en";const stop=()=>{clearInterval(iv);iv=null};
+const pool=l=>[...new Set((l==="hi"?aPass("hi",3):build(l,900,5,77)+(l==="en"?" "+aPass("en",3):"")).split(" "))];
+const pick=a=>a[Math.random()*a.length|0],many=(a,n)=>Array.from({length:n},()=>pick(a));
+function trainer(el,name,l,min,line,target){stop();el.innerHTML=`<p><b>${name}</b> <b id="xT"></b> <button id="xE">समाप्त करें</button></p><div id="xS"></div><div id="xL" class="xf ${l}"></div><textarea id="xI" rows="4" class="xf ${l}" spellcheck="false" autocomplete="off" placeholder="Type here"></textarea>`;
+  let cur,stage,t0=0,chars=0,good=0,all=0,ops=[],over=false;const I=g("xI"),B=g("xL");
+  const typed=()=>I.value.split(/\s+/).filter(Boolean);
+  const check=live=>{const y=typed(),part=live&&y.length&&!/\s$/.test(I.value)?y.pop():"",o=y.length?align(cur.slice(0,y.length+20),y):[];let c=0,k=0,n=0;
+    for(const q of o){if(q.t==="ok"){k++;c+=q.p.length+1}if(q.t!=="ext")n++}
+    const at=o.filter(q=>q.t!=="ext").length;if(part&&cur[at]&&cur[at].startsWith(part))c+=part.length;return{o,c,k,n:n+o.filter(q=>q.t==="ext").length,at}};
+  const paint=r=>{const sp=B.children;let i=0;for(const q of r.o)if(q.t!=="ext"&&sp[i])sp[i++].className=q.t==="ok"?"wg":"wb";
+    for(let j=i;j<sp.length;j++)sp[j].className=j===i?"wc":"";if(sp[i])B.scrollTop=sp[i].offsetTop-B.offsetTop-50};
+  const stat=r=>{const m=Math.max(.05,(Date.now()-t0)/60000),C=chars+r.c,N=all+r.n;return[(C/5/m).toFixed(1),N?((good+r.k)/N*100).toFixed(1):"0",good+r.k]};
+  const show=()=>{const r=check(true),[w,a,k]=stat(r);paint(r);g("xS").innerHTML=`<b style="font-size:2rem;color:var(--ac)">${w} WPM</b> &nbsp; Accuracy ${a}% &nbsp; सही शब्द ${k}`};
+  const bank=()=>{const r=check(false);chars+=r.c;good+=r.k;all+=r.n;ops.push(...r.o.filter(q=>q.t!=="ok"))};
+  const load=()=>{const left=t0?min*60-(Date.now()-t0)/1000:min*60,f=Math.max(0,1-left/(min*60));stage=f*4|0;cur=line(f);B.innerHTML=cur.map(v=>`<span>${esc(v)}</span>`).join(" ");I.value="";B.scrollTop=0};
+  const end=()=>{if(over||!t0)return;over=true;stop();show();const full=typed().length>=cur.length||Date.now()-t0>=min*60000;bank();I.readOnly=true;const[s,a]=stat({c:0,k:0,n:0}),ok=target&&full&&+s>=target&&+a>=95;
+    g("xS").innerHTML=`<b style="font-size:2rem">${s} WPM</b> · Accuracy ${a}% · सही शब्द ${good}`+(target?ok?" · Level पास":" · Level दोबारा करें (लक्ष्य "+target+" WPM, 95%, पूरे शब्द या पूरा समय)":"");
+    const lm=name.match(/^Booster Level (\d+)/);if(lm&&full){const q=sj("lvc_"+l),n=lm[1];q[n]=+a;ss("lvc_"+l,q);const x=g("lv"+n);if(x){x.className=+a>98?"ach":"low";x.style.borderTopColor=x.style.borderLeftColor=x.style.borderRightColor=""}}
+    if(ok){const p=sj("lv_"+l);p[target]=1;ss("lv_"+l,p)}rec(name,l,s,a,all-good,ops)};
+  I.oninput=()=>{if(over)return;if(!t0){t0=Date.now();iv=setInterval(()=>{const r=Math.max(0,Math.ceil(min*60-(Date.now()-t0)/1000));g("xT").textContent=(r/60|0)+":"+String(r%60).padStart(2,"0");
+        if(!r)return end();if(!target&&Math.min(3,(1-r/(min*60))*4|0)>stage){bank();load()}show()},500)}
+    show();if(/\s$/.test(I.value)&&typed().length>=cur.length){if(target)end();else{bank();load()}}};
+  I.onpaste=I.ondrop=e=>e.preventDefault();g("xE").onclick=end;g("xT").textContent=min+":00";load();I.focus({preventScroll:true})}
+const head=t=>{box.innerHTML=`<h2>${t}</h2><p>भाषा: <select id="xl"><option value="en">English</option><option value="kd">हिंदी (Kruti Dev, RSSB)</option><option value="hi">हिंदी (Mangal, AIIMS)</option></select></p><div id="xb"></div>`;g("xl").value=L;g("xl").onchange=e=>{L=e.target.value;draw()};return g("xb")};
+const CH=[
+["अध्याय 1: सबसे ज़्यादा आने वाले शब्द","बिना रुके पूरे शब्द को एक झटके में टाइप करें।",
+"the of and to in is you that it he was for on are as with his they at be this have from or one had by word but not what all we were when your can said there use an each which she do how their if will up other about out many then them these so some her would make like him into time has look two more write go see number no way could people my than first water been call who oil its now find long down day did get come made may part",
+()=>HEW],
+["अध्याय 2: तेज़ letter जोड़े (th, he, in, er, ing, tion)","इन जोड़ों को एक इकाई की तरह दबाएँ; अगली key पहली छोड़ने से पहले दबाएँ।",
+"the then there their other mother whether thing think north health where here sheer interest winter inner enter under water paper after answer matter nation station action mention section option motion bring doing going making taking reading writing meeting training morning evening present prevent return report record reason",
+()=>HSW.split(" ")],
+["अध्याय 3: एक ही उंगली वाले कठिन जोड़े (ed, un, my, ce, ol, ft)","पहले धीरे और सही, फिर गति। यही जोड़े speed रोकते हैं।",
+"edit need used decide degree under unit number sunny numb minimum hunt jump my myself enemy army once since piece office police policy old cold hold solve follow lot loss soft after gift left shift deed cede brave bright grant great front from run turn human music muscle million unknown opinion kick like skill",
+()=>HLV.concat(HLA.split(" "))],
+["अध्याय 4: कठिन keys (q z x p y b), अंक और चिह्न","छोटी उंगली को बाकी उंगलियाँ हिलाए बिना पहुँचाएँ।",
+"quiz quick quite equal quality require request zero size zone prize lazy organize exact exam next text box tax expert experience apply people purpose supply public possible system policy bring absent object subject problem puzzle squeeze 10 25 47 68 93 2026 1,250 45% (A) Rs. No. 12/07 you, yes; why? stop.",
+()=>HLN.split(" ")],
+["अध्याय 5: Final sprint (पूरा passage)","आँखें एक-दो शब्द आगे रखें और rhythm न तोड़ें।","",null]];
+const chWords=(l,i,n)=>{if(i===4)return(l==="hi"?aPass("hi",n):build(l,900,5,n*53)).split(" ");
+ let a=l==="en"?CH[i][2].split(" "):[...CH[i][3]()];if(l==="kd")a=a.filter(okKD).map(toKD);return many(a,420)};
+function boost(){const b=head("Speed Booster – 36 Levels"),done=sj("lv_"+L);
+  b.innerHTML=`<p>तरीका: Level 1–7 सटीकता (छोटे शब्द), 8–14 गति और rhythm (मिश्रित शब्द), 15–21 परीक्षा अभ्यास (पूरा passage)। Level 22–36: 3 मिनट के sprint, 58 से 100 WPM। 95% accuracy के साथ लक्ष्य WPM पर (Level 1–21 में 500 शब्द या 10 मिनट) पूरे करने पर level पास। Keyboard मत देखें, अगली key पहली छोड़ने से पहले दबाना (rollover) सीखें। लक्ष्य और level हमारी अभ्यास योजना है।</p><div id="xg"></div><div id="xr"></div>`;
+  const G=["1–7 सटीकता (छोटे शब्द)","8–14 गति और rhythm","15–21 परीक्षा passage","22–24 आम शब्द","25–27 तेज़ letter जोड़े","28–30 एक उंगली वाले जोड़े","31–33 कठिन keys, अंक, चिह्न","34–36 Final sprint"],
+   C=["#1e88e5","#8e24aa","#fb8c00","#00acc1","#ec407a","#8d6e63","#fdd835","#3949ab"],res=sj("lvc_"+L),xg=g("xg");
+  xg.innerHTML=`<div class="r" style="margin-bottom:8px">${G.map((v,i)=>`<span style="border-left:14px solid ${C[i]};padding-left:6px;font-size:.85rem">${v}</span>`).join("")}</div><p style="font-size:.85rem">हरा = accuracy 98% से ऊपर, लाल = 98% या कम</p><div class="r" style="gap:4px"></div>`;
+  for(let n=1;n<=36;n++){const i=n<22?(n-1)/7|0:3+((n-22)/3|0),t=n<22?13+n*2:55+(n-21)*3,x=document.createElement("button");x.id="lv"+n;x.textContent=n;x.title="लक्ष्य "+t+" WPM";
+    x.style.cssText=`width:44px;padding:5px 0;border-bottom:6px solid ${C[i]}`;if(res[n]!==undefined){x.className=res[n]>98?"ach":"low";x.title+=" | "+res[n]+"%"}else x.style.borderColor=C[i];
+    x.onclick=()=>{if(n>21){const c=CH[i-3];g("xr").dataset.tip=c[1];trainer(g("xr"),"Booster Level "+n,L,3,()=>chWords(L,i-3,n).slice(0,t*3+20),t);g("xr").insertAdjacentHTML("afterbegin",`<p>${c[1]}</p>`);return}
+      const W=pool(L),P=(L==="hi"?aPass("hi",n):build(L,2000,5,n*31)).split(" "),S=W.filter(v=>v.length<=(n<8?4:8));
+      trainer(g("xr"),"Booster Level "+n,L,10,()=>n<15?many(S.length>20?S:W,500):P.slice(0,500),t)};xg.lastChild.appendChild(x)}}
+function review(){const b=head("Review – कमज़ोर keys और शब्द"),h=hist().filter(e=>e.l===L).slice(-10),c={},x={};
+  for(const e of h){for(const k in e.c)c[k]=(c[k]||0)+e.c[k];for(const v of e.x)x[v]=(x[v]||0)+1}
+  const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]),C=top(c).slice(0,8),X=top(x).slice(0,25);
+  if(!X.length){b.innerHTML="<p>अभी इस भाषा की कोई गलती दर्ज नहीं है। पहले एक test दें।</p>";return}
+  b.innerHTML=`<p><b>कठिन अक्षर (पिछले 10 अभ्यास):</b> <span class="xf ${L}">${C.map(v=>esc(v[0])+" ("+v[1]+")").join(" &nbsp; ")||"-"}</span></p><p><b>कठिन शब्द:</b> <span class="xf ${L}">${X.map(v=>esc(v[0])).join(" &nbsp; ")}</span></p><p>क्रम: 1 अक्षर → 2 अक्षर → 3 अक्षर → शब्द (समय के 4 बराबर भाग)</p><p><label>समय चुनें: <select id="xm">${[2,5,10,15,20,30,45,60].map(m=>`<option value="${m}"${m===10?" selected":""}>${m} मिनट</option>`).join("")}</select></label> <button id="xgo" class="on">अभ्यास शुरू करें</button></p><div id="xr"></div>`;
+  g("xgo").onclick=()=>{const W=pool(L),ch=C.length?C.map(v=>v[0]):[...X.map(v=>v[0]).join("")],words=X.map(v=>v[0]);
+    const grams=n=>{const r=[];for(const v of[...words,...W])for(let i=0;i+n<=v.length;i++){const q=v.slice(i,i+n);if(ch.some(k=>q.includes(k)))r.push(q)}return r.length?r.slice(0,80):words};
+    const G=[ch,grams(2),grams(3),[...words,...words,...W.filter(v=>ch.some(k=>v.includes(k))).slice(0,30)]];
+    trainer(g("xr"),"Review Drill",L,+g("xm").value,f=>many(G[Math.min(3,f*4|0)],400))}}
+function history(){const h=hist().filter(e=>e.l===L),b=head("My History"),sp=h.map(e=>e.w),mx=Math.max(1,...sp);
+  b.innerHTML=h.length?`<p>कुल अभ्यास: ${h.length} · Best: ${Math.max(...sp)} WPM · औसत: ${(sp.reduce((a,v)=>a+v,0)/sp.length).toFixed(1)} WPM</p>
+  <p>Speed trend</p><svg viewBox="0 0 300 80" style="width:100%;max-width:600px"><polyline fill="none" stroke="var(--ac)" stroke-width="2" points="${sp.map((v,i)=>(i*300/Math.max(1,sp.length-1))+","+(78-v/mx*74)).join(" ")}"/></svg>
+  <div style="overflow-x:auto"><table><tr><th>तारीख</th><th>अभ्यास</th><th>WPM</th><th>Accuracy</th><th>गलती</th><th>गलत/छूटे शब्द</th></tr>${h.slice(-40).reverse().map(e=>`<tr><td>${new Date(e.d).toLocaleString("en-IN")}</td><td>${esc(e.s)}</td><td>${e.w}</td><td>${e.a}%</td><td>${e.m}</td><td class="xf ${L}">${e.x.slice(0,8).map(esc).join(" ")}</td></tr>`).join("")}</table></div>`:"<p>अभी कोई record नहीं है।</p>"}
+const draw=()=>{stop();({bst:boost,rev:review,his:history})[view]()};
+window.openX=(v,l)=>{view=v;if(l)L=l;if(tick){clearInterval(tick);tick=null}g("aR").click();w.classList.remove("am");w.classList.add("xm");draw();box.scrollIntoView()};
+g("tb").onclick=()=>openX("bst");g("tv").onclick=()=>openX("rev");g("th").onclick=()=>openX("his");
+for(const id of["tRssb","tAiims"])g(id).addEventListener("click",()=>{stop();box.innerHTML="";w.classList.remove("xm")})})();
 </script>
 </body>
 </html>
