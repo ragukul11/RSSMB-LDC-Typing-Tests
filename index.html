@@ -72,6 +72,13 @@ body.zm #live{flex:none;min-height:0;margin:0!important}
 #wc{display:none}
 body.zm #wc.on{display:block;order:-1;flex:none;font-weight:700;font-size:.95rem;white-space:nowrap}
 @media(max-width:640px){body.zm .bl{display:none}body.zm #tm{font-size:1.05rem}body.zm #wc.on{font-size:.85rem}body.zm #tp .r button{padding:3px 5px;font-size:.75rem}body.zm #zf{display:none!important}}
+#grid .xw{box-shadow:inset 0 0 0 2px #e0a800;background-image:linear-gradient(#fff3c4,#fff3c4);color:#5a4200;font-weight:700}
+#grid .xw::after{content:"★";font-size:.6rem;color:#d89b00;margin-left:1px}
+@media(prefers-color-scheme:dark){#grid .xw{background-image:linear-gradient(#4a3a08,#4a3a08);color:#ffe08a}}
+#wlb{display:none}
+body.zm.xm #wlb{display:block;order:98;flex:none;margin-left:auto;font-weight:700;white-space:nowrap;color:var(--ac);font-size:.95rem}
+body.zm.xm #tm{order:99}
+body.zm.xm #info{flex:1 1 0!important}
 </style>
 </head>
 <body>
@@ -79,7 +86,7 @@ body.zm #wc.on{display:block;order:-1;flex:none;font-weight:700;font-size:.95rem
 <nav><a href="#about">About Us</a><a href="#faq">FAQ / निर्देश</a><a href="#privacy">Privacy Policy</a><a href="#disclaimer">Disclaimer</a><a href="#contact">Contact Us</a></nav>
 <h1>RSSB LDC Typing Test Series - 51 Tests (हिंदी + English)</h1>
 <div class="p">
- <div class="r" style="margin-bottom:8px"><button id="tT" class="on">Tests (51)</button><button id="tP">Practice</button><button id="tL">Letter Session</button></div>
+ <div class="r" style="margin-bottom:8px"><button id="tT" class="on">Tests (51)</button><button id="tX">🎯 RSSB Exam Mock (50)</button><button id="tP">Practice</button><button id="tL">Letter Session</button></div>
  <div class="r">
   <button id="ben">English</button>
   <button id="bkd">हिंदी (Kruti Dev 010)</button>
@@ -89,7 +96,7 @@ body.zm #wc.on{display:block;order:-1;flex:none;font-weight:700;font-size:.95rem
    <span id="opts" class="r" style="margin-left:auto;display:none"><label style="font-size:.9rem"><input type="checkbox" id="strict"> सही होने तक आगे न बढ़ें (strict)</label><label style="font-size:.9rem"><input type="checkbox" id="aid"> Practice aid (current word guide)</label></span>
   
  </div>
- <div id="grid"></div>
+ <div id="grid"></div><div id="gleg" style="display:none;margin-top:6px;font-size:.85rem;color:var(--mu)"></div>
  <div id="pracbox" class="r" style="display:none;margin-top:8px"><b>Timer चुनें:</b><span id="pdur" class="r"></span><label><b>या अपने मिनट:</b> <input type="number" id="pcust" min="1" max="180" placeholder="जैसे 25" style="width:80px;font:inherit;padding:6px;border:1px solid var(--ln);border-radius:6px;background:var(--pn);color:var(--ink)"></label><button id="pset">Timer सेट करें</button><label><b>Word limit:</b> <input type="number" id="wlim" value="500" min="10" max="5000" step="10" style="width:90px;font:inherit;padding:6px;border:1px solid var(--ln);border-radius:6px;background:var(--pn);color:var(--ink)"></label><button id="wset">लागू करें</button></div>
  <div id="letbox" style="display:none;margin-top:8px"><div id="lgrid" class="r"></div></div>
  <div id="ownbox" style="display:none;margin-top:10px">
@@ -98,7 +105,7 @@ body.zm #wc.on{display:block;order:-1;flex:none;font-weight:700;font-size:.95rem
  </div>
 </div>
 <div class="p" id="tp">
- <div class="r" style="margin-bottom:6px"><div class="r"><button id="fm" title="Font छोटा करें">A-</button><span id="fv" style="min-width:44px;text-align:center">100%</span><button id="fp" title="Font बड़ा करें">A+</button><button id="fb" title="Bold चालू / बंद" style="font-weight:700">B</button></div><div id="info" style="font-weight:600;font-size:.9rem;flex:1;min-width:200px;text-align:center"></div><div class="r"><button id="ps" title="Timer रोकें / चालू करें" style="display:none">⏸<span class="bl"> Pause</span></button><button id="zm" title="Zoom: आधी screen passage, आधी typing (Esc से बाहर)" style="display:none">⛶ Zoom</button><button id="zf" title="Complete Zoom: browser का पूरा full screen + आधी/आधी screen (Esc से बाहर)" style="display:none">⛶ Full Screen Zoom</button><button id="sub" class="on">Submit</button><button id="rst">Reset</button></div><div id="tm">10:00</div><div id="wc"></div></div>
+ <div class="r" style="margin-bottom:6px"><div class="r"><button id="fm" title="Font छोटा करें">A-</button><span id="fv" style="min-width:44px;text-align:center">100%</span><button id="fp" title="Font बड़ा करें">A+</button><button id="fb" title="Bold चालू / बंद" style="font-weight:700">B</button></div><div id="info" style="font-weight:600;font-size:.9rem;flex:1;min-width:200px;text-align:center"></div><div class="r"><button id="ps" title="Timer रोकें / चालू करें" style="display:none">⏸<span class="bl"> Pause</span></button><button id="zm" title="Zoom: आधी screen passage, आधी typing (Esc से बाहर)" style="display:none">⛶ Zoom</button><button id="zf" title="Complete Zoom: browser का पूरा full screen + आधी/आधी screen (Esc से बाहर)" style="display:none">⛶ Full Screen Zoom</button><button id="sub" class="on">Submit</button><button id="rst">Reset</button></div><div id="wlb"></div><div id="tm">10:00</div><div id="wc"></div></div>
  <div id="pt"></div>
  <textarea id="inp" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="यहाँ टाइप करें। पहला अक्षर दबाते ही समय शुरू होगा।"></textarea>
  <div id="live" style="margin-top:4px;color:var(--mu);font-size:.9rem;min-height:1.2em"></div>
@@ -111,6 +118,7 @@ body.zm #wc.on{display:block;order:-1;flex:none;font-weight:700;font-size:.95rem
 
 <section class="p info" id="faq"><h2>FAQ / निर्देश</h2>
 <h3>टंकण गति परीक्षा का pattern क्या है?</h3><p>हिंदी और English के अलग टेस्ट होते हैं। हर टेस्ट 10 मिनट और 25 अंक का है, और qualify करने के लिए 9 अंक चाहिए। English passage लगभग 500 शब्द और हिंदी passage लगभग 400 शब्द का होता है।</p>
+<h3>RSSB Exam Mock (50 tests) क्या है?</h3><p>यह tab हिंदी और English, दोनों में 50-50 tests देता है। हर test की word length असली परीक्षा (21 जनवरी 2025, Evening Shift) जैसी रखी गई है (English 5.94, हिंदी 5.23), और Test 1 असली passage है। हर test 10 मिनट का है, 25 अंक का, qualifying 9 अंक। असली परीक्षा की तरह इसमें highlight या strict मोड नहीं होता। Tests tab में सुनहरे ★ वाले बटन उन tests को दिखाते हैं जिनकी word length असली परीक्षा के सबसे करीब है।</p>
 <h3>अंक कैसे मिलते हैं?</h3><p>हर सही English शब्द के 0.05 और हर सही हिंदी शब्द के 0.0625 अंक। Negative marking नहीं है। 9 अंक के लिए English में 180 और हिंदी में 144 सही शब्द चाहिए।</p>
 <h3>Accuracy कैसे निकलती है?</h3><p>इस tool में: सही शब्द ÷ (सही + गलत + छूटे शब्द) × 100। फालतू शब्द अलग दिखाए जाते हैं।</p>
 <h3>51 टेस्ट कैसे करें?</h3><p>Test 1 से शुरू करें। भाषा चुनें और टाइप करना शुरू करें; पहला अक्षर दबाते ही timer चलता है। Space के बाद पिछला शब्द नहीं बदल सकते। अंत में Submit दबाकर गलतियाँ देखें, कमज़ोर अक्षरों का drill करें और फिर अगला टेस्ट दें। Test 51 final mock है।</p>
@@ -253,23 +261,36 @@ function cdiff(p,y,cb){const a=Array.from(p),b=Array.from(y),n=a.length,m=b.leng
 /* ---------- app state ---------- */
 let lang="en",N=1,kind="test",tab="test",P=[],secs=600,t0=0,tick=null,done=false,lock="",prevV="",dr=[],tgt=9,spans=[],pDur=5,pWl=5,PL=1,bs=0,lastRun=()=>{},lops=[],lc=0,lmis=0,sm=false,paused=0,pAt=0,cb={y:0,p:0,ok:0},wcK=-1,wcR=0;
 const mmss=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
-function rt(){return sj("rt_"+lang)}
-function nextTest(){const p=rt();for(let i=1;i<=51;i++)if(!p[i])return i;return 51}
+let exm=false;
+function rt(){return sj((exm?"rx_":"rt_")+lang)}
+function nextTest(){const p=rt(),M=exm?50:51;for(let i=1;i<=M;i++)if(!p[i])return i;return M}
+/* ---------- RSSB Exam Mock: 50 tests per language, word length matched to the real exam (21 Jan 2025, Evening Shift) ---------- */
+const EXWL={en:5.94,kd:5.231},EXCNT={en:515,kd:402},EX_NEAR={en:[23, 24, 25, 26],kd:[5, 6, 7, 8]};
+const EX_EN="The internet, an enormous digital realm, has become an integral part of our lives. It is not just a place for fun and games but also a powerful tool that enriches our knowledge, connects us with the universe, and opens up countless opportunities. Here, we will explore why the internet is so astonishing and why we should cherish it. The internet is like a gigantic library with endless books. It holds a wealth of information on nearly every subject imaginable. If you want to learn about history, science, or even how to bake a cake, just type your question, and you will find answers in a flash. According to recent statistics, the internet contains over four point six billion web pages, making it an invaluable resource for research and learning. One of the internet's superpowers is its ability to connect people across the globe. With just a click, you can chat with a friend on the other side of the world or make new friends who share your interests. It allows us to learn about different cultures, languages, and traditions, promoting understanding and harmony among people from diverse backgrounds. Education is not limited to school anymore. The internet offers an interactive way to learn; it makes learning fun. Educational websites, videos, and games make studying pleasurable. Many students use online resources to improve their math, science, and language skills. It is like having a tutor available twenty-four hours a day, seven days a week. The internet is a platform where creativity knows no bounds. You can write stories, create art, make music, or even design video games. Platforms like YouTube and Instagram/Facebook have given rise to young creators who share their talents and inspire others. It is a place to showcase your unique abilities and make your mark on the world. The internet has opened up countless opportunities for people of all ages. It is a place to find jobs, start businesses, and explore new careers. Many successful entrepreneurs credit the internet for their success. It allows people to turn their passions and hobbies into a livelihood. In conclusion, the internet is a treasure trove of knowledge, a bridge that connects us with people worldwide, a fun learning playground, a canvas for creativity, and a gateway to endless opportunities. As we navigate the digital world, let us remember to use this incredible tool responsibly and safely. The internet is a gift that keeps on giving, and we should appreciate and make the most of it. With its power to inform, connect, educate, and inspire, the internet truly enriches our lives and shapes our future. So, let us celebrate the wonders of the internet and use it to learn, grow, and connect with the world. But at the same time, we must remember that phishing and hacking are the curses of the internet. Online fraud has become very common. Bank accounts are hacked, and now every day in the newspapers we read about these frauds and digital arrests. In spite of these drawbacks, we cannot deny the advantages of the internet, which has changed the world.";
+const EX_HI="मनुष्य अपने भावों, विचारों और व्यापारों के लिए दूसरों के भावों, विचारों और व्यापारों के साथ कहीं मिलता, कहीं लड़ता हुआ अंत तक चला चलता है और इसी को जीना कहते हैं। जगत के अनंत रूपात्मक क्षेत्र में यह व्यवसाय चलता है। जब तक कोई अपनी पृथक सत्ता की भावना को उच्च किए इस क्षेत्र के नाना रूपों और व्यापारों को अपने योगक्षेम, सुख-दु:ख आदि से संबंधित करके देखता रहता है, तब तक उसका मन एक प्रकार से बँधा रहता है। इन रूपों और व्यापारों के सामने जब कभी वह अपनी पृथक सत्ता की धारणा से छूटकर, अपने आपको बिल्कुल भूलकर, विशुद्ध अनुभूति मात्र रह जाता है, तब वह मुक्त हो जाता है। जिस प्रकार आत्मा की मुक्तावस्था ज्ञानदशा कहलाती है, उसी प्रकार अंतर्मन की यह मुक्तावस्था रसदशा कहलाती है। मन की इसी मुक्ति की साधना के लिए मनुष्य की वाणी जो शब्द-विधान करती आई है, उसे कविता कहते हैं। इस साधना को हम कर्मयोग और ज्ञानयोग के समकक्ष मानते हैं। कविता ही मनुष्य के मनोभावों को स्वार्थ संबंधों के संकुचित मंडल से उच्च स्थान पर उठाकर लोक-सामान्य भावभूमि पर ले जाती है, जिस जगह जगत की नाना गतियों के मार्मिक स्वरूप का साक्षात्कार और शुद्ध अनुभूतियों का संचार होता है। इस भूमि पर पैर रखे हुए मनुष्य को कुछ काल के लिए अपना पता नहीं रहता। उसकी अनुभूति सबकी अनुभूति हो जाती है। इस अनुभूति-योग के अभ्यास से हमारे मनोविकार का परिष्कार तथा शेष सृष्टि के साथ हमारे रागात्मक संबंध की रक्षा और निर्वाह होता है। जिस प्रकार जगत के अनेक प्रकार हैं, उसी प्रकार हमारे मन के भी अनेक भावात्मक स्तर हैं। इन अनेक भावों का व्यायाम और परिष्कार तभी समझा जा सकता है जबकि इन सबका प्रकृत सामंजस्य जगत के भिन्न-भिन्न रूपों, व्यापारों तथा तथ्यों के साथ हो जाए। इन्हीं भावों के सूत्र से मनुष्य जाति जगत के साथ तादात्म्य का अनुभव चिरकाल से करती चली आई है। जिन प्रकारों और व्यापारों से मनुष्य आदिम युगों से ही परिचित है, जिन प्रकारों और व्यापारों को सामने पाकर वह नर जीवन के आरंभ से ही लुब्ध और क्षुब्ध होता आ रहा है, उनका हमारे भावों के साथ मूल या सीधा संबंध है। अतः काव्य के प्रयोजन के लिए हम उन्हें मूल रूप और मूल व्यापार कह सकते हैं। इस विशाल विश्व के प्रत्यक्ष से अप्रत्यक्ष और गूढ़ से गूढ़ तथ्यों को भावों के विषय या आलंबन बनाने के लिए इन्हीं मूल रूपों और मूल व्यापारों में परिणत करना पड़ता है।";
+const exc=new Map();
+function examP(n){const k=lang+n;if(exc.has(k))return exc.get(k);let p;
+ if(n===1)p=lang==="en"?EX_EN.split(" "):EX_HI.split(" ").map(kdOf);
+ else{let best=null,bd=9;for(let j=0;j<6;j++){const c=build(lang,EXCNT[lang],EXWL[lang],n*104729+(lang==="en"?17:19)+777+j*7919).split(" "),d=Math.abs(wlen(c)-EXWL[lang]);if(d<bd){bd=d;best=c}}p=best}
+ exc.set(k,p);return p}
 function grid(){const g=$("grid"),pr=kind==="prac",p=pr?sj("pl_"+lang):rt();g.innerHTML="";g.style.display=pr||kind==="test"?"grid":"none";
-  for(let i=1;i<=51;i++){const b=document.createElement("button"),x=p[i];b.textContent=i===51&&!pr?"51★":i;
-   if(x){b.className=pr?(x.a>=95?"ach":"qual"):x.m>23?"ach":"low";b.title=pr?x.a+"% accuracy, "+x.n+" WPM":x.m+" marks"}else b.title=pr?"Practice Lesson "+i:"Target "+target(i)+" marks";
-   if(i===(pr?PL:N)&&(pr||kind==="test"))b.className+=" cur";b.onclick=()=>{if(pr)startPrac(i);else{pickTest(i);setZoom(true,true)}};g.appendChild(b)}}
+  const NT=exm&&!pr?50:51;for(let i=1;i<=NT;i++){const b=document.createElement("button"),x=p[i];b.textContent=i===51&&!pr&&!exm?"51★":i;
+   if(x){b.className=pr?(x.a>=95?"ach":"qual"):exm?(x.m>=20?"ach":x.m>=9?"qual":"low"):x.m>23?"ach":"low";b.title=pr?x.a+"% accuracy, "+x.n+" WPM":x.m+" marks"}else b.title=pr?"Practice Lesson "+i:exm?"RSSB Exam Mock "+i+(i===1?" (असली Passage)":""):"Target "+target(i)+" marks";
+   if(!pr&&!exm&&(EX_NEAR[lang]||[]).includes(i)){b.className+=" xw";b.title+=" ★ असली परीक्षा जैसी word length"}
+   if(i===(pr?PL:N)&&(pr||kind==="test"))b.className+=" cur";b.onclick=()=>{if(pr)startPrac(i);else{pickTest(i);setZoom(true,true)}};g.appendChild(b)}
+ const lg=$("gleg");if(pr||kind!=="test")lg.style.display="none";else{lg.style.display="block";const wl=lang==="en"?"English 5.94":"हिंदी 5.23";
+  lg.innerHTML=exm?"🎯 सभी 50 tests की word length असली परीक्षा (21 Jan 2025, Evening Shift) जैसी: <b>"+wl+"</b> | Test 1 = असली passage | हर test 10 मिनट, 25 अंक, qualifying 9":"<b style=\"color:#b58400\">★ सुनहरे बटन</b> (Test "+EX_NEAR[lang].join(", ")+") की word length असली परीक्षा ("+wl+") के सबसे करीब है।"}}
 function render(info){clearInterval(tick);tick=null;done=false;lock="";prevV="";
  const inp=$("inp"),pt=$("pt");inp.value="";bs=0;t0=0;lops=[];lc=0;lmis=0;cb={y:0,p:0,ok:0};wcK=-1;wcR=0;sm=kind!=="test"&&kind!=="idle"&&$("strict").checked;paused=0;$("ps").innerHTML="⏸<span class=bl> Pause</span>";pt.style.filter="";$("tm").style.display=kind==="let"?"none":"";inp.readOnly=false;inp.placeholder=PH;inp.className=pt.className=lang;
  pt.innerHTML=P.map(w=>"<span>"+esc(w)+"</span>").join(" ");spans=Array.from(pt.children);pt.scrollTop=0;
- $("info").innerHTML=esc(info)+(P.length?"  |  <b>Word length: "+wlen(P).toFixed(2)+"</b>":"");$("tm").textContent=mmss(secs);$("live").textContent="";$("res").style.display="none";
+ $("info").innerHTML=esc(info)+(P.length?"  |  <b>Word length: "+wlen(P).toFixed(2)+"</b>":"");$("tm").textContent=mmss(secs);$("wlb").textContent=P.length?"शब्द लंबाई: "+wlen(P).toFixed(2):"";$("live").textContent="";$("res").style.display="none";
  $("ben").className=lang==="en"?"on":"";$("bkd").className=lang==="kd"?"on":"";$("bdr").className=kind==="drill"?"on":"";
  grid();aid();inp.focus({preventScroll:true});
   $("fontwarn").style.display=lang==="kd"&&!["Kruti Dev 010","Devlys 010","KrutiDev010"].some(hasFont)?"block":"none"}
 function hasFont(n){const c=document.createElement("canvas").getContext("2d"),t="vkbZ dk[kxk ikuh";return["monospace","serif"].some(b=>{c.font="40px "+b;const w=c.measureText(t).width;c.font='40px "'+n+'",'+b;return c.measureText(t).width!==w})}
-function pickTest(n){kind="test";N=n;tgt=target(n);secs=600;lastRun=()=>pickTest(n);
- P=build(lang,lang==="en"?500:400,twl(n),n*7919+(lang==="en"?5:9)).split(" ");
- render("Test "+n+" / 51  |  Level "+Math.min(n,50)+(n===51?" (Final Mock)":"")+"  |  Target "+tgt+" अंक  |  "+(lang==="en"?"500 शब्द, 0.05":"400 शब्द, 0.0625")+" अंक प्रति सही शब्द")}
+function pickTest(n){n=Math.min(n,exm?50:51);kind="test";N=n;tgt=exm?9:target(n);secs=600;lastRun=()=>pickTest(n);
+ P=exm?examP(n):build(lang,lang==="en"?500:400,twl(n),n*7919+(lang==="en"?5:9)).split(" ");
+ render(exm?"RSSB Exam Mock "+n+" / 50  |  "+(n===1?"असली Passage (21 Jan 2025, Evening Shift)":"असली परीक्षा जैसी word length")+"  |  Qualifying 9 अंक  |  "+(lang==="en"?"515 शब्द, 0.05":"402 शब्द, 0.0625")+" अंक प्रति सही शब्द":"Test "+n+" / 51  |  Level "+Math.min(n,50)+(n===51?" (Final Mock)":"")+"  |  Target "+tgt+" अंक  |  "+(lang==="en"?"500 शब्द, 0.05":"400 शब्द, 0.0625")+" अंक प्रति सही शब्द")}
 function liveOk(Yc){
  while(Yc.length-cb.y>150){const seg=Yc.slice(cb.y,cb.y+100),ops=align(P.slice(cb.p,cb.p+170),seg);
   cb.ok+=ops.filter(o=>o.t==="ok").length;cb.p+=ops.filter(o=>o.t!=="ext").length;cb.y+=100}
@@ -315,15 +336,15 @@ function finish(){if(done)return;if(paused){t0+=nowT()-pAt;paused=0;$("pt").styl
   cdiff(o.p,o.y,c=>{if(c!==" ")tw[c]=(tw[c]||0)+1})}}});
  const marks=Number((ok*(en?.05:.0625)).toFixed(3)),kf=lang==="kd"?"kdf":"",acc=Y.length?Math.round(ok/Math.max(1,ok+sb+om)*100):0,q=marks>=9,hit=kind==="test"&&marks>=tgt;
  const wpm=(ok/Math.max(used/60,.1)).toFixed(1);
- if(kind==="test"){const p=rt();p[N]={m:marks,ok,w:sb,o:om,x:ex,c:cp,p:pu,b:bs};ss("rt_"+lang,p)}
+ if(kind==="test"){const p=rt();p[N]={m:marks,ok,w:sb,o:om,x:ex,c:cp,p:pu,b:bs};ss((exm?"rx_":"rt_")+lang,p)}
  if(kind==="prac"){const rp=sj("rp_"+lang);rp.a=(rp.a||[]).concat([{d:secs/60,w:Number(wlen(P).toFixed(2)),n:+wpm,a:acc,ok}]).slice(-40);ss("rp_"+lang,rp);const pl=sj("pl_"+lang);pl[PL]={a:acc,n:+wpm};ss("pl_"+lang,pl)}
  const k="rw_"+lang,W=sj(k);for(const c in tw)W[c]=(W[c]||0)+tw[c];
  let drMsg="";if(kind==="drill"){if(acc>=95&&Y.length>=P.length*.8){dr.forEach(c=>{if(W[c])W[c]=Math.floor(W[c]/2)});drMsg="<p style='color:var(--ok)'><b>शाबाश!</b> 95%+ Accuracy, इन अक्षरों की गलती-गिनती आधी कर दी गई।</p>"}else drMsg="<p style='color:var(--bd)'>Drill में 95%+ Accuracy लानी है। फिर कोशिश करें।</p>"}
  ss(k,W);grid();
- rec("RSSB "+(kind==="test"?"Test "+N:kind),lang,wpm,acc,sb+om,ops,"res");
+ rec("RSSB "+(kind==="test"?(exm?"Exam Mock ":"Test ")+N:kind),lang,wpm,acc,sb+om,ops,"res");
   const review=ops.map(o=>o.t==="ok"?`<span class="g">${esc(o.p)}</span>`:o.t==="sub"?`<span class="rd">${esc(o.y)}</span> <span class="fix">${esc(o.p)}</span>`:o.t==="om"?`<span class="sk">${esc(o.p)}</span>`:`<span class="ex">${esc(o.y)}</span>`).join(" ");
   const top=Object.entries(tw).sort((a,b)=>b[1]-a[1]).slice(0,8);
- const title=kind==="test"?"Test "+N+" ("+(en?"English":"हिंदी")+")":kind==="drill"?"Weak Letter Drill":kind==="prac"?"Practice "+durLabel(secs/60)+" ("+(en?"English":"हिंदी")+")":kind==="let"?"Letter Session":"अपना Passage";
+ const title=kind==="test"?(exm?"Exam Mock ":"Test ")+N+" ("+(en?"English":"हिंदी")+")":kind==="drill"?"Weak Letter Drill":kind==="prac"?"Practice "+durLabel(secs/60)+" ("+(en?"English":"हिंदी")+")":kind==="let"?"Letter Session":"अपना Passage";
  $("res").innerHTML=`<h2 style="margin:0 0 8px;font-size:1.2rem">${title} - परिणाम</h2>
 ${kind==="drill"?drMsg:kind==="prac"||kind==="let"?"":`<div style="font-size:1.6rem;font-weight:700;color:var(${hit?"--ok":q?"--am":"--bd"})">${marks} / 25 &nbsp;<span style="font-size:1rem">${q?"Qualifying (9+) पास":"Qualifying 9 से कम"}${kind==="test"?(hit?" | Target "+tgt+" पूरा":" | Target "+tgt+" अंक"):""}</span></div>`}
 <table style="margin-top:8px"><tr><th>सही शब्द</th><th>गलत शब्द</th><th>छूटे शब्द</th><th>फालतू शब्द</th><th>Net WPM</th><th>Word Accuracy</th><th>Backspace</th></tr>
@@ -369,7 +390,7 @@ function letBtns(){const g=$("lgrid");g.innerHTML="";
  const grp=lang==="en"?[["अक्षर",[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(c=>[c,c,"start"])]]:HU;
  let ci=0;const LC=["#1565c0","#6a1b9a","#c84b00","#00796b","#ad1457","#5d4037","#2e7d32","#283593"];grp.forEach(([t,items])=>{const row=document.createElement("div");row.className="r";row.style.cssText="width:100%;margin-bottom:4px";const b=document.createElement("b");b.textContent=t+":";b.style.minWidth="140px";row.appendChild(b);
   items.forEach(it=>{const x=document.createElement("button");x.textContent=it[0];x.style.cssText="min-width:38px;color:#fff;font-weight:700;border-color:transparent;background:"+LC[ci++%LC.length];x.onclick=()=>{g.querySelectorAll("button").forEach(y=>y.style.outline="");x.style.outline="3px solid var(--ink)";startLetter(it)};row.appendChild(x)});g.appendChild(row)})}
-function setTab(t){tab=t;[["tT","test"],["tP","prac"],["tL","let"]].forEach(([i,x])=>$(i).className=x===t?"on":"");
+function setTab(t){tab=t;if(t!=="test")exm=false;[["tT","test"],["tP","prac"],["tL","let"]].forEach(([i,x])=>$(i).className=x===t?"on":"");$("tT").className=t==="test"&&!exm?"on":"";$("tX").className=t==="test"&&exm?"on":"";document.body.classList.toggle("xm",t==="test"&&exm);
  $("pracbox").style.display=t==="prac"?"flex":"none";$("opts").style.display=t==="test"?"none":"flex";$("strict").checked=t==="let";$("aid").checked=false;$("zm").style.display=$("zf").style.display=t==="prac"?"":"none";$("ps").style.display=t==="prac"?"":"none";if(t!=="prac"&&t!=="test")setZoom(false);$("letbox").style.display=t==="let"?"block":"none";
  if(t==="test")pickTest(nextTest());else if(t==="prac")startPrac();else{letBtns();idle("Letter Session: ऊपर से अक्षर चुनें, 200 शब्द (कोई Timer नहीं)")}}
 function setLang(l){lang=l;if(tab==="test")pickTest(nextTest());else if(tab==="let"){letBtns();idle("Letter Session: ऊपर से अक्षर चुनें, 200 शब्द (कोई Timer नहीं)")}else startPrac()}
@@ -400,7 +421,7 @@ $("ogo").onclick=()=>{const w=$("own").value.trim().split(/\s+/).filter(Boolean)
  kind="custom";secs=600;P=w;const inf="अपना Passage  |  "+w.length+" शब्द  |  10 मिनट";lastRun=()=>{kind="custom";secs=600;P=w;render(inf)};render(inf)};
 $("sub").onclick=()=>{if(!done)finish()};
 $("rst").onclick=()=>{if(kind!=="idle")lastRun()};
-$("tT").onclick=()=>setTab("test");$("tP").onclick=()=>setTab("prac");$("tL").onclick=()=>setTab("let");
+$("tT").onclick=()=>{exm=false;setTab("test")};$("tX").onclick=()=>{exm=true;setTab("test")};$("tP").onclick=()=>setTab("prac");$("tL").onclick=()=>setTab("let");
 $("wset").onclick=()=>startPrac();$("wlim").onkeydown=e=>{if(e.key==="Enter")startPrac()};
 $("fb").onclick=()=>setBold(!bold);
 $("fm").onclick=()=>setFs(fs-.1);$("fp").onclick=()=>setFs(fs+.1);
